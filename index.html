@@ -1,0 +1,927 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mathe Q1">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex, nofollow">
+</head><body>
+<title>Mathe Q1 Differenzialrechnung</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<!--
+  LERNPROGRAMM-VORLAGE (abgeleitet aus dem KLR-Lernprogramm, Stand 2026-10-22)
+  Für ein neues Thema wird NUR der Block „INHALT“ im Skript unten ersetzt (const KURS = {...}).
+  Format: siehe Inhaltsformat.md im selben Ordner. Danach mit pruefen.js testen.
+  <title> oben an das neue Thema anpassen.
+-->
+<style>
+/* Layout: Lernseite mit Reiterleiste, eine Lesespalte, Karopapier-Hintergrund, Themenfarben je Block */
+:root{
+  --bg:#f3f6f5; --paper:#ffffff; --ink:#16222a; --muted:#56656d; --line:#d3dedb; --soft:#e7eeec;
+  --accent:#0b6b6a; --accent-ink:#ffffff; --accent-soft:#d6ecea;
+  --good:#1d7a3e; --good-soft:#dcf1e3; --bad:#b3261e; --bad-soft:#f8e0de; --mark:#f3d36b; --mark-soft:#fbf1cc;
+  --grid:rgba(11,107,106,.06); --shadow:0 1px 2px rgba(22,34,42,.06),0 6px 20px rgba(22,34,42,.06);
+  --hero1:#0b6b6a; --hero2:#0f4c5c; --hero-ink:#ffffff;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif; --body:"Source Sans 3","Segoe UI",Arial,sans-serif; --mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1716; --paper:#16211f; --ink:#e3ece9; --muted:#9db0ab; --line:#2c3c39; --soft:#1d2a28;
+  --accent:#58c2b8; --accent-ink:#06201d; --accent-soft:#183b37;
+  --good:#6fd394; --good-soft:#163524; --bad:#ff8a80; --bad-soft:#3d1c1a; --mark:#e2c25a; --mark-soft:#3a3216;
+  --grid:rgba(88,194,184,.05); --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); --hero1:#123f3c; --hero2:#16303a; --hero-ink:#e3ece9; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1716; --paper:#16211f; --ink:#e3ece9; --muted:#9db0ab; --line:#2c3c39; --soft:#1d2a28;
+  --accent:#58c2b8; --accent-ink:#06201d; --accent-soft:#183b37;
+  --good:#6fd394; --good-soft:#163524; --bad:#ff8a80; --bad-soft:#3d1c1a; --mark:#e2c25a; --mark-soft:#3a3216;
+  --grid:rgba(88,194,184,.05); --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); --hero1:#123f3c; --hero2:#16303a; --hero-ink:#e3ece9; color-scheme:dark}
+*{box-sizing:border-box}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:12px 4px}
+.brand .mark{display:grid;place-items:center;min-width:38px;height:38px;padding:0 6px;border-radius:10px;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:var(--hero-ink);font:800 .8rem var(--display);letter-spacing:.04em}
+.brand h1{font-family:var(--display);font-weight:800;font-size:1.35rem;margin:0}
+.brand span.sub{color:var(--muted);font-size:.92rem}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding-block:6px 10px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{font:600 .95rem var(--body);color:var(--muted);background:none;border:0;border-radius:99px;padding:7px 14px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+nav.tabs button:hover{background:var(--soft);color:var(--ink)}
+nav.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+main{padding-block:24px 64px}
+section.view{display:grid;gap:22px}
+h2{font-family:var(--display);font-weight:800;font-size:1.7rem;line-height:1.15;margin:0;text-wrap:balance}
+h3{font-family:var(--display);font-weight:600;font-size:1.2rem;margin:0;text-wrap:balance}
+h4{font-size:1rem;margin:0;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+p{margin:0;max-width:68ch}
+.lead{font-size:1.08rem;color:var(--muted);max-width:66ch}
+.stack{display:grid;gap:12px;min-width:0}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px;min-width:0;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.fact b{display:block;font-family:var(--display);font-size:1.45rem;font-variant-numeric:tabular-nums}
+.fact small{color:var(--muted)}
+.merke{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:6px;padding:12px 14px;display:grid;gap:6px}
+.merke b.t,.tip b.t{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+.merke b.t{color:var(--accent)}
+.tip{background:var(--mark-soft);border-left:4px solid var(--mark);border-radius:6px;padding:12px 14px;display:grid;gap:6px}
+.formula{font-family:var(--mono);font-size:.95rem;background:var(--soft);border-radius:6px;padding:8px 10px;overflow-x:auto;white-space:nowrap}
+.note{font-size:.92rem;color:var(--muted)}
+ul,ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700;font-size:.82rem}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--soft) 45%,transparent)}
+tr.sum td,tr.res td{font-weight:700;background:var(--mark-soft)}
+.x{font-family:var(--mono)}
+details.chap{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--tc,var(--accent));border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+details.chap>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:12px;align-items:baseline}
+details.chap>summary::-webkit-details-marker{display:none}
+details.chap>summary:hover{background:var(--soft)}
+details.chap>summary .k{display:grid;place-items:center;min-width:2em;height:2em;border-radius:8px;background:var(--tc,var(--accent));color:#fff;font:600 .95rem var(--mono)}
+details.chap>summary .s{color:var(--muted);font-size:.9rem;margin-left:auto;white-space:nowrap}
+details.chap[open]>summary{border-bottom:1px solid var(--line)}
+details.chap .body{padding:16px 18px 20px;display:grid;gap:14px}
+details.sol{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;background:var(--soft)}
+details.sol>summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details.sol[open]>summary{margin-bottom:8px}
+button.btn{font:600 .95rem var(--body);border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:8px 14px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+button.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(11,107,106,.25)}
+button.btn.ghost{background:transparent;color:var(--accent)}
+button.btn.ghost:hover{background:var(--accent-soft);box-shadow:none}
+button.btn:disabled{opacity:.5;cursor:default;transform:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.check{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}
+.check:last-child{border-bottom:0}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent)}
+.check .nr{font-family:var(--mono);color:var(--muted);font-size:.85rem;white-space:nowrap;margin-top:3px}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.plan{display:grid;gap:8px}
+.plan div{display:grid;grid-template-columns:7.5em 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.plan div:last-child{border-bottom:0}
+.plan b{font-family:var(--mono);font-weight:500;font-size:.92rem}
+.chip{display:inline-block;font-size:.78rem;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--soft);color:var(--muted)}
+.chip.ok{background:var(--good-soft);color:var(--good)} .chip.no{background:var(--bad-soft);color:var(--bad)}
+.tag{display:inline-block;font-size:.74rem;font-weight:700;border-radius:99px;padding:2px 9px;color:var(--tc);border:1px solid var(--tc);margin-right:4px}
+.q{font-family:var(--display);font-weight:600;font-size:1.2rem;min-height:2.4em}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.choices button{font:600 .95rem var(--body);padding:14px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-align:center;transition:transform .12s,border-color .12s}
+.choices button:hover{border-color:var(--accent);transform:translateY(-1px)}
+.choices button.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.choices button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.fb{min-height:1.5em}
+.fb.ok,.fb.no{padding:8px 12px;border-radius:8px}
+.fb.ok{color:var(--good);background:var(--good-soft)} .fb.no{color:var(--bad);background:var(--bad-soft)}
+.fb.ok::before{content:"✓ ";font-weight:800} .fb.no::before{content:"✗ ";font-weight:800}
+.score{font-family:var(--mono);font-size:.9rem;color:var(--muted)}
+.fields{display:grid;gap:8px}
+.field{display:grid;grid-template-columns:1fr minmax(120px,170px) 2.2em;gap:8px;align-items:center}
+.field label{font-size:.95rem}
+input.num{font:500 .95rem var(--mono);text-align:right;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);width:100%;min-width:0}
+input.num:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);outline:none}
+input.num.ok{border-color:var(--good);background:var(--good-soft)} input.num.no{border-color:var(--bad);background:var(--bad-soft)}
+.unit{color:var(--muted);font-size:.9rem}
+select.sel{font:600 .88rem var(--body);padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);max-width:100%}
+select.sel.ok{border-color:var(--good);background:var(--good-soft)} select.sel.no{border-color:var(--bad);background:var(--bad-soft)}
+ol.hints{display:grid;gap:6px;margin:0;padding-left:1.4em}
+ol.hints:empty{display:none}
+ol.hints li{background:var(--mark-soft);border-radius:8px;padding:8px 12px}
+.wk{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.wk:last-child{border-bottom:0}
+.wk .lab{min-width:0} .wk .lab small{display:block;color:var(--muted)}
+.prog{display:grid;grid-template-columns:minmax(9em,13em) 1fr auto;gap:12px;align-items:center}
+.prog .pb{height:12px;border-radius:99px;background:var(--soft);overflow:hidden}
+.prog .pb i{display:block;height:100%;width:0;background:var(--tc);border-radius:99px;transition:width .4s}
+.prog small{font-family:var(--mono);color:var(--muted);white-space:nowrap}
+.boxes{display:flex;gap:6px;flex-wrap:wrap}
+.flash{perspective:1200px;min-height:210px;cursor:pointer}
+.flash .in{position:relative;min-height:210px;transition:transform .45s;transform-style:preserve-3d}
+.flash.flip .in{transform:rotateY(180deg)}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:20px;display:grid;align-content:center;gap:8px;box-shadow:var(--shadow)}
+.flash .face.front{background-image:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px;background-position:0 64px;border-top:6px solid var(--tc,var(--accent))}
+.flash .back{transform:rotateY(180deg);background:var(--accent-soft)}
+.flash .face b{font-family:var(--display);font-size:1.6rem;line-height:1.2}
+.flash .face small{color:var(--muted)}
+.timer{font-family:var(--mono);font-size:2.2rem;font-variant-numeric:tabular-nums;padding:4px 14px;border-radius:10px;background:var(--soft)}
+.hero{position:relative;overflow:hidden;border-radius:18px;padding:26px 24px;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:var(--hero-ink);display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.hero>*{position:relative;z-index:1;min-width:0}
+.eyebrow{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.12em;opacity:.8}
+.hero h2{font-size:clamp(1.6rem,4.5vw,2.4rem);color:var(--hero-ink);margin-top:4px}
+.hero h2 .big{font-family:var(--mono);font-weight:500;font-size:1.15em;padding:0 .1em}
+.hero p{color:var(--hero-ink);opacity:.88;margin-top:8px;max-width:58ch}
+.ring{--p:0;width:118px;height:118px;border-radius:50%;background:conic-gradient(var(--mark) calc(var(--p)*1%),rgba(255,255,255,.18) 0);display:grid;place-items:center}
+.ring>div{width:92px;height:92px;border-radius:50%;background:var(--hero2);display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring b{font:800 1.5rem var(--display);color:var(--hero-ink)} .ring small{font-size:.72rem;color:var(--hero-ink);opacity:.8}
+.ex-task,.trainer{border-top:4px solid var(--tc,var(--accent))}
+.ex-task .head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pts{font-family:var(--mono);color:var(--muted);font-size:.85rem}
+fieldset.mc{border:0;padding:0;margin:0;display:grid;gap:6px;min-width:0}
+fieldset.mc legend{font-weight:600;margin-bottom:6px;padding:0}
+label.mco{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--paper)}
+label.mco:hover{border-color:var(--accent)}
+label.mco input{margin-top:4px;accent-color:var(--accent)}
+label.mco.right{border-color:var(--good);background:var(--good-soft)} label.mco.wrong{border-color:var(--bad);background:var(--bad-soft)}
+textarea.ta{font:400 .95rem var(--body);width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);resize:vertical}
+.selfeval{background:var(--soft);border-radius:8px;padding:10px 12px;display:grid;gap:8px}
+.corr{font-size:.86rem;color:var(--bad)}
+.ex-result{position:sticky;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:4;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:var(--hero-ink);border-radius:14px;padding:14px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:var(--shadow)}
+.ex-result b.n{font:800 1.8rem var(--display)}
+.ex-result .btn{background:var(--paper);color:var(--accent);border-color:var(--paper)}
+@media (max-width:640px){.hero{grid-template-columns:1fr;padding:22px 18px}.ring{justify-self:start}}
+@media (max-width:560px){.field{grid-template-columns:1fr minmax(100px,140px) 1.6em}.plan div{grid-template-columns:1fr}h2{font-size:1.45rem}details.chap>summary .s{display:none}.prog{grid-template-columns:1fr auto}.prog .pb{grid-column:1/-1;grid-row:2}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style id="ipad">
+/* iPad-Optimierung (Touch): Tippflächen mind. 44 px, Eingaben 16 px (sonst zoomt Safari), keine Hover-Sprünge */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,select,input,summary,label.mco,.flash{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button.btn,.choices button,nav.tabs button{min-height:44px}
+input,select,textarea{font-size:16px!important}
+input.num{min-height:44px}
+details.chap>summary,details.sol>summary{min-height:44px}
+nav.tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{white-space:nowrap}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
+sup{font-size:.72em;line-height:0}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (hover:none){button.btn:hover,.choices button:hover{transform:none;box-shadow:none}}
+</style>
+<noscript><p style="padding:16px;font:16px sans-serif;background:#fbf1cc;color:#16222a">Dieses Lernprogramm braucht JavaScript. Auf dem iPad die Datei bitte in <b>Safari</b> (oder Chrome) öffnen, nicht nur in der Vorschau.</p></noscript>
+<style id="themenfarben"></style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="mark" id="kMark" aria-hidden="true"></span><h1 id="kTitel"></h1><span class="sub" id="kSub"></span></div>
+    <nav class="tabs" role="tablist" aria-label="Bereiche">
+      <button role="tab" data-v="start" id="t-start">Start</button>
+      <button role="tab" data-v="lernen" id="t-lernen">Lernen</button>
+      <button role="tab" data-v="ueben" id="t-ueben">Üben</button>
+      <button role="tab" data-v="karten" id="t-karten">Karteikarten</button>
+      <button role="tab" data-v="klausur" id="t-klausur">Klausur</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<section class="view" id="v-start" role="tabpanel" aria-labelledby="t-start">
+  <div class="hero">
+    <div><div class="eyebrow" id="kInfo"></div><h2 id="cd"></h2><p id="kEinleitung"></p></div>
+    <div class="ring" id="ckRing" aria-label="Fortschritt der Checkliste"><div><span><b id="ckRingPct">0 %</b><br><small>Checkliste</small></span></div></div>
+  </div>
+  <div class="facts" id="kKacheln"></div>
+  <div class="panel" id="pPlan"><h3>Lernplan</h3><div class="plan" id="kPlan"></div></div>
+  <div class="panel"><div class="row" style="justify-content:space-between"><h3>Dein Fortschritt je Thema</h3><span class="score" id="progTotal"></span></div>
+    <p class="note">Trefferquote aus allen Trainern, Karteikarten und Klausuren.</p><div id="progress" class="stack"></div></div>
+  <div class="panel"><div class="row" style="justify-content:space-between"><h3>Deine Schwachstellen</h3><button class="btn ghost" id="wkReset">Liste leeren</button></div>
+    <p class="note">Hier sammelt das Tool, was du falsch hattest. Ein Punkt verschwindet, wenn du ihn danach mehrmals richtig hast. Gespeichert wird nur in diesem Browser.</p><div id="weakList"></div></div>
+  <div class="panel" id="pTipps"><h3>Klausur-Tipps</h3><div id="kTipps" class="stack"></div></div>
+  <div class="panel" id="pCheck"><div class="row" style="justify-content:space-between"><h3>Checkliste „Ich kann …“</h3><span class="score" id="ckCount"></span></div>
+    <div class="bar" aria-hidden="true"><i id="ckBar"></i></div><p class="note" id="kCheckHinweis"></p><div id="checklist"></div><div class="note" id="kCheckAus"></div></div>
+</section>
+
+<section class="view" id="v-lernen" role="tabpanel" aria-labelledby="t-lernen" hidden>
+  <div class="stack"><h2>Lernen</h2><p class="lead" id="kLernenLead"></p></div>
+  <div id="kapitel" class="stack"></div>
+</section>
+
+<section class="view" id="v-ueben" role="tabpanel" aria-labelledby="t-ueben" hidden>
+  <div class="stack"><h2>Üben</h2><p class="lead">Trainer, die du so oft wiederholen kannst, wie du willst. Bei Rechenaufgaben gibt es mit „Neue Zahlen“ immer eine neue Variante und mit „Tipp“ Hilfe in Stufen.</p></div>
+  <div class="panel trainer" style="--tc:var(--mark)"><div class="row" style="justify-content:space-between"><h3>Gemischtes Training</h3><span class="score" id="mixScore"></span></div>
+    <p class="note">10 Aufgaben aus allen Themen durcheinander, wie in der Klausur.</p><div id="mixBox" class="stack"></div><div class="row"><button class="btn" id="mixStart">Neue Runde starten</button></div></div>
+  <div id="quizze" class="stack"></div>
+  <div id="calcHead" class="stack"><h3>Rechenaufgaben</h3><p class="note">Beträge ohne Einheit eingeben, Tausenderpunkte und Komma sind erlaubt (z. B. <span class="x">12.500</span> oder <span class="x">14,67</span>).</p></div>
+  <div id="calc" class="stack"></div>
+</section>
+
+<section class="view" id="v-karten" role="tabpanel" aria-labelledby="t-karten" hidden>
+  <div class="stack"><h2>Karteikarten</h2><p class="lead">Vier Fächer (Leitner-System): „Kann ich“ schiebt eine Karte ein Fach weiter, „Nochmal“ zurück in Fach 1. Am besten eine Runde pro Lerntag.</p></div>
+  <div class="panel"><div class="row" style="justify-content:space-between"><span class="score" id="fcCount"></span><button class="btn ghost" id="fcReset">Alles zurücksetzen</button></div>
+    <div class="boxes" id="fcBoxes"></div>
+    <div class="flash" id="flash" tabindex="0" role="button" aria-label="Karte umdrehen"><div class="in"><div class="face front"><small id="fcCat"></small><b id="fcFront"></b><small>Tippen zum Umdrehen</small></div><div class="face back"><p id="fcBack"></p></div></div></div>
+    <div class="row"><button class="btn" id="fcKnow">Kann ich</button><button class="btn ghost" id="fcAgain">Nochmal</button><button class="btn ghost" id="fcRound" hidden>Nächste Runde starten</button></div></div>
+</section>
+
+<section class="view" id="v-klausur" role="tabpanel" aria-labelledby="t-klausur" hidden>
+  <div class="stack"><h2>Klausur schreiben</h2><p class="lead">Eine ganze Klausur unter Prüfungsbedingungen: mit Uhr, ohne Tipps. Am Ende gibt es Punkte und eine Note.</p></div>
+  <div class="panel"><div class="row" style="justify-content:space-between"><h3>Klausur-Simulator</h3><span class="timer" id="tm"></span></div>
+    <div class="grid2">
+      <div class="stack" id="exOrigBox"><b id="exOrigTitel">Original-Probeklausur</b><p class="note" id="exOrigText"></p><div><button class="btn" id="exOrig">Original schreiben</button></div></div>
+      <div class="stack"><b>Neue Übungsklausur</b><p class="note">Jedes Mal neu zusammengestellt, eine Aufgabe je Thema, mit neuen Zahlen und gemischten Aufgabenformen.</p><div><button class="btn" id="exNew">Neue Klausur erzeugen</button></div></div>
+    </div>
+    <div class="row"><button class="btn ghost" id="tmStart">Uhr starten</button><button class="btn ghost" id="tmReset">Uhr zurücksetzen</button></div>
+    <p class="note" id="exHinweis"></p></div>
+  <div id="exam" class="stack"></div>
+  <div id="kAnhang" class="stack"></div>
+</section>
+</main>
+
+<script>
+(function(){
+"use strict";
+/* ===== HILFEN (werden auch von Rechenaufgaben im INHALT benutzt) ===== */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const fmt=(n,dec=0)=>n.toLocaleString("de-DE",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ===== INHALT – nur diesen Block für ein neues Thema ersetzen (Format: Inhaltsformat.md) ===== */
+/* Mathe Q1 · Vertiefung der Differenzialrechnung · Grundlage: Probeklausur (2 Seiten, 5 Aufgaben, 50 BE). Stand 2026-11-30 */
+
+/* Hilfen nur für diesen Inhalt: Zahlen schön schreiben (Komma, echtes Minuszeichen), Terme bauen, Graphen zeichnen */
+const zf=v=>(Math.abs(v)<1e-12?0:v).toLocaleString("de-DE",{maximumFractionDigits:4});
+const zm=v=>zf(v).replace("-","−");
+/* Polynom aus Koeffizienten [a_n,…,a_0] als HTML, z. B. [2,0,-1,3] -> 2x³ − x + 3 */
+function polyStr(c,vr){vr=vr||"x";let s="";const n=c.length-1;
+ c.forEach((a,i)=>{if(!a)return;const d=n-i,ab=Math.abs(a);
+  const coef=(d>0&&ab===1)?"":zf(ab);const pot=d>1?vr+"<sup>"+d+"</sup>":d===1?vr:"";
+  s+=s===""?(a<0?"−":"")+coef+pot:(a<0?" − ":" + ")+coef+pot});return s||"0"}
+const lin=(a,b,vr)=>polyStr([a,b],vr);
+/* e-Potenz e^(k·x) als HTML */
+const ePow=(k,vr)=>{vr=vr||"x";return "e<sup>"+(k===1?vr:k===-1?"−"+vr:zm(k)+vr)+"</sup>"};
+/* Graph einer Funktion als SVG (Farben über die Themenvariablen, klappt hell und dunkel) */
+function plot(o){const W=480,H=300,L=52,R=14,T=16,B=40,pw=W-L-R,ph=H-T-B;
+ const X=t=>L+t/o.tMax*pw,Y=v=>T+ph-v/o.yMax*ph;let g="";
+ for(let v=0;v<=o.yMax+1e-9;v+=o.yStep)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--line)" stroke-width="1"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" style="fill:var(--muted)">${zf(v)}</text>`;
+ for(let t=0;t<=o.tMax+1e-9;t+=o.xStep)g+=`<line y1="${T}" y2="${T+ph}" x1="${X(t)}" x2="${X(t)}" style="stroke:var(--line)" stroke-width="1"/><text x="${X(t)}" y="${T+ph+16}" text-anchor="middle" font-size="11" style="fill:var(--muted)">${zf(t)}</text>`;
+ let d="";for(let i=0;i<=240;i++){const t=o.tMax*i/240;d+=(i?"L":"M")+X(t).toFixed(1)+" "+Y(o.f(t)).toFixed(1)}
+ let ex="";if(o.level){const lv=o.level;ex+=`<line x1="${L}" x2="${W-R}" y1="${Y(lv.y)}" y2="${Y(lv.y)}" style="stroke:var(--bad)" stroke-width="1.5" stroke-dasharray="6 4"/><line x1="${X(lv.a)}" x2="${X(lv.b)}" y1="${T+ph}" y2="${T+ph}" style="stroke:var(--bad)" stroke-width="5"/><text x="${X(lv.b)+6}" y="${Y(lv.y)-6}" font-size="11" style="fill:var(--bad)">${lv.txt}</text>`}
+ (o.punkte||[]).forEach(p=>{ex+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" style="fill:var(--paper);stroke:var(--ink)" stroke-width="2"/><text x="${X(p[0])+8}" y="${Y(p[1])-8}" font-size="12" font-weight="700" style="fill:var(--ink)">${p[2]}</text>`});
+ return `<figure style="margin:8px 0"><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${o.aria}" style="max-width:640px;display:block">${g}<line x1="${L}" x2="${L}" y1="${T}" y2="${T+ph}" style="stroke:var(--ink)" stroke-width="1.5"/><line x1="${L}" x2="${W-R}" y1="${T+ph}" y2="${T+ph}" style="stroke:var(--ink)" stroke-width="1.5"/><path d="${d}" fill="none" style="stroke:var(--accent)" stroke-width="3"/>${ex}<text x="${W-R}" y="${H-4}" text-anchor="end" font-size="11" style="fill:var(--muted)">${o.xl}</text><text x="4" y="11" font-size="11" style="fill:var(--muted)">${o.yl}</text></svg></figure>`}
+const GRAPH_APP=plot({f:t=>6000*t*Math.exp(-0.5*t),tMax:12,yMax:5000,yStep:1000,xStep:1,xl:"t in Monaten",yl:"f(t) in Käufern pro Monat",aria:"Graph der Änderungsrate f im ersten Jahr",
+ punkte:[[2,4414.6,"H(2 | 4415)"],[4,3248,"W(4 | 3248)"]],level:{y:4000,a:1.24,b:3.02,txt:"4000"}});
+const GRAPH_BSP=plot({f:t=>2000*t*Math.exp(-t),tMax:6,yMax:800,yStep:200,xStep:1,xl:"t in Stunden",yl:"f(t) in Besuchern pro Stunde",aria:"Graph des Besucher-Beispiels",
+ punkte:[[1,735.8,"H(1 | 736)"],[2,541.3,"W(2 | 541)"]],level:{y:600,a:0.49,b:1.78,txt:"600"}});
+
+const KURS={
+ id:"mathe-q1-diff",
+ kurz:"MA",
+ titel:"Mathe Q1: Differenzialrechnung",
+ untertitel:"Probeklausur 12BG · Vertiefung der Differenzialrechnung",
+ klausurInfo:"Probeklausur Q1 · Klasse 12BG · Mathematik",
+ einleitung:"Alles hier stammt aus der Probeklausur „Vertiefung der Differenzialrechnung“ (5 Aufgaben, 50 BE): Ableitungsregeln, Verkettung, Ketten- und Produktregel und eine Sachaufgabe mit e-Funktion. Die Lösungen sind selbst erstellt und nachgerechnet, es ist nicht die Musterlösung der Lehrkraft.",
+ kacheln:[["50","BE in der Probeklausur"],["5","Aufgaben"],["4","Themenblöcke"],["WTR","+ Formelsammlung erlaubt"]],
+ themen:[
+  {id:"grund",name:"Ableitungsregeln",farbe:"#3b6fd4",farbeDunkel:"#7aa2f7"},
+  {id:"verk",name:"Verkettung",farbe:"#c27a12",farbeDunkel:"#f0b44c"},
+  {id:"regel",name:"Ketten- & Produktregel",farbe:"#7b4fc9",farbeDunkel:"#b394f5"},
+  {id:"anw",name:"Anwendung e-Funktion",farbe:"#0b6b6a",farbeDunkel:"#58c2b8"}],
+ lernplan:[
+  ["Tag 1 · 60 Min.","Kapitel 1 und 2 lesen. Danach Wahr/falsch-Trainer zu Ableitungen und Verkettung und die Rechenaufgaben „Potenzregel“ und „Verkettung einsetzen“."],
+  ["Tag 2 · 60 Min.","Kapitel 3. Trainer „Welche Regel?“, dann die Rechenaufgaben zu Ketten- und Produktregel, bis drei hintereinander richtig sind."],
+  ["Tag 3 · 90 Min.","Kapitel 4, eine Sachaufgabe rechnen. Dann die Original-Probeklausur mit Uhr schreiben und mit den Lösungen unten vergleichen."],
+  ["Vorabend · 60 Min.","Eine neue Übungsklausur oder nur die Schwachstellen von der Startseite, danach eine Runde Karteikarten. Am Klausurtag nichts mehr lernen."]],
+ checkliste:[
+  ["1","die 1. und 2. Ableitung ganzrationaler Funktionen bestimmen (Potenz-, Faktor-, Summenregel)"],
+  ["2","Funktionen mit negativen und gebrochenen Exponenten und Wurzeln ableiten"],
+  ["3","sin(x), cos(x) und eˣ ableiten (auch mit Faktor)"],
+  ["4","bei einer Verkettung u(v(x)) die innere und die äußere Funktion angeben"],
+  ["5","aus u und v die andere Verkettung v(u(x)) bilden"],
+  ["6","begründen, dass u(v(x)) und v(u(x)) meist verschieden sind"],
+  ["7","eine dreifache Verkettung u(v(w(x))) erkennen"],
+  ["8","entscheiden, ob die Ketten- oder die Produktregel gebraucht wird"],
+  ["9","mit der Kettenregel ableiten"],
+  ["10","mit der Produktregel ableiten und eˣ ausklammern"],
+  ["11","Funktionswerte im Sachzusammenhang berechnen und mit Einheit deuten"],
+  ["12","den Zeitpunkt der maximalen Änderungsrate mit f′ = 0 und f″ < 0 berechnen"],
+  ["13","den Zeitpunkt der stärksten Abnahme mit f″ = 0 und f‴ ≠ 0 berechnen"],
+  ["14","näherungsweise einen Zeitraum mit f(t) > Wert über eine Wertetabelle bestimmen"],
+  ["15","einen Graphen aus einer Wertetabelle skizzieren"],
+  ["16","g′(x) = 4 und g′(4) unterscheiden"]],
+ checklisteHinweis:"Abgeleitet aus den Aufgaben der Probeklausur. Abhaken, wenn du es ohne Hilfe kannst.",
+ checklisteAusgelassen:"Grundlage ist nur die Probeklausur. War im Unterricht noch mehr dran (z. B. Quotientenregel oder Tangenten), fehlt das hier.",
+ tippsHtml:`<ul>
+<li><b>Bestimmen / Berechnen</b>: Rechenweg aufschreiben, nicht nur das Ergebnis.</li>
+<li><b>Geben Sie an</b>: Ergebnis reicht, z. B. u(x) = … und v(x) = …</li>
+<li><b>Entscheiden und begründen</b>: zuerst klar „wahr“ oder „falsch“, dann <i>warum</i>. Bei „falsch“ hilft ein Gegenbeispiel, bei „wahr“ eine passende Zerlegung oder Rechnung.</li>
+<li><b>Interpretieren</b>: Zahl in einen Satz mit Einheit und Zeit packen („Nach 12 Monaten kaufen nur noch etwa 178 Käufer pro Monat die App.“).</li>
+<li><b>Erläutern</b>: das Vorgehen in Schritten beschreiben, Rechnen ist nicht nötig.</li>
+<li><b>Bestätigen / Nachweisen</b>: die hinreichende Bedingung (f″ bzw. f‴) einsetzen und das Vorzeichen nennen.</li>
+<li><b>Skizzieren</b>: Wertetabelle, Achsen mit Einheit, markante Punkte (Hochpunkt, Wendepunkt) eintragen.</li>
+<li>Zeit: etwa 1,8 Minuten pro BE. Aufgabe 4 hat allein 20 BE, also rund 35 Minuten einplanen.</li></ul>`,
+ lernenLead:"Vier Kapitel in der Reihenfolge der Probeklausur. Jedes Kapitel hat ein durchgerechnetes Beispiel mit eigenen Zahlen, typische Fehler und einen Merkkasten.",
+ kapitel:[
+  {thema:"grund",titel:"1 · Ableitungsregeln: Potenz, Faktor, Summe, sin, cos, eˣ",checkliste:"1–3",html:`
+<p>Die Ableitung f′(x) gibt die <b>Steigung</b> des Graphen an der Stelle x an. Die 2. Ableitung f″(x) ist einfach die Ableitung von f′(x).</p>
+<h4>Die Grundregeln</h4>
+<div class="tbl"><table><tr><th>Regel</th><th>Funktion</th><th>Ableitung</th><th>Beispiel</th></tr>
+<tr><td>Potenzregel</td><td>x<sup>n</sup></td><td>n · x<sup>n−1</sup></td><td>x<sup>4</sup> → 4x<sup>3</sup></td></tr>
+<tr><td>Faktorregel</td><td>a · f(x)</td><td>a · f′(x)</td><td>3,5x<sup>2</sup> → 7x</td></tr>
+<tr><td>Summenregel</td><td>f(x) + g(x)</td><td>f′(x) + g′(x)</td><td>jeden Summanden einzeln</td></tr>
+<tr><td>Konstante</td><td>c</td><td>0</td><td>+4 → fällt weg</td></tr>
+<tr><td>Sinus</td><td>sin(x)</td><td>cos(x)</td><td></td></tr>
+<tr><td>Kosinus</td><td>cos(x)</td><td>−sin(x)</td><td></td></tr>
+<tr><td>e-Funktion</td><td>e<sup>x</sup></td><td>e<sup>x</sup></td><td>0,5e<sup>x</sup> → 0,5e<sup>x</sup></td></tr></table></div>
+<h4>Negative und gebrochene Exponenten</h4>
+<p>Die Potenzregel gilt für <b>jeden</b> Exponenten: Exponent nach vorne, dann Exponent minus 1. Bei negativen Exponenten wird der Exponent dadurch „noch negativer“: −1 − 1 = −2.</p>
+<div class="formula">1/x = x<sup>−1</sup> · 1/x<sup>2</sup> = x<sup>−2</sup> · √x = x<sup>0,5</sup></div>
+<p>Beispiel: g(x) = 3x<sup>−2</sup> → g′(x) = −6x<sup>−3</sup> → g″(x) = 18x<sup>−4</sup>.</p>
+<h4>Ableitungskreis für sin und cos</h4>
+<div class="formula">sin(x) → cos(x) → −sin(x) → −cos(x) → sin(x) → …</div>
+<p class="note">Jeder Pfeil heißt „ableiten“. So siehst du sofort: (−cos x)′ = sin x und die 2. Ableitung von sin x ist −sin x.</p>
+<h4>Durchgerechnetes Beispiel</h4>
+<div class="grid2"><div class="panel"><b>f(x) = −x<sup>3</sup> + 2,5x<sup>2</sup> − 6</b><p>f′(x) = −3x<sup>2</sup> + 5x<br>f″(x) = −6x + 5</p></div>
+<div class="panel"><b>h(x) = x<sup>2,5</sup> + 3e<sup>x</sup></b><p>h′(x) = 2,5x<sup>1,5</sup> + 3e<sup>x</sup><br>h″(x) = 3,75x<sup>0,5</sup> + 3e<sup>x</sup></p></div></div>
+<div class="tip"><b class="t">Typische Fehler</b><p>Konstante nicht weggelassen · bei x<sup>−1</sup> den neuen Exponenten als 0 statt −2 geschrieben · Minus bei (cos x)′ = −sin x vergessen · den Faktor vor e<sup>x</sup> weggelassen · die 2. Ableitung aus f statt aus f′ gebildet.</p></div>
+<div class="tip"><b class="t">Eselsbrücke</b><p>„Runter und eins weg“: Der Exponent kommt runter (als Faktor) und wird um eins kleiner. e<sup>x</sup> ist faul – es bleibt einfach, wie es ist.</p></div>
+<div class="merke"><b class="t">Merke</b><p>Wurzeln und Brüche zuerst als Potenz schreiben, dann Summand für Summand ableiten. Faktoren bleiben stehen, Konstanten fallen weg.</p></div>`},
+  {thema:"verk",titel:"2 · Verkettung: innere und äußere Funktion",checkliste:"4–7",html:`
+<p>Bei einer <b>Verkettung</b> wird eine Funktion in eine andere eingesetzt: f(x) = u(v(x)). Zuerst rechnest du v(x) aus – das ist die <b>innere</b> Funktion. Das Ergebnis steckst du in u – die <b>äußere</b> Funktion.</p>
+<div class="tip"><b class="t">Eselsbrücke: Taschenrechner</b><p>Überleg, was du im WTR <i>zuerst</i> ausrechnen würdest, wenn du eine Zahl für x einsetzt. Das ist die innere Funktion. Was du <i>zuletzt</i> machst, ist die äußere.</p></div>
+<h4>Beispiele (andere als in der Probeklausur)</h4>
+<div class="tbl"><table><tr><th>f(x) = u(v(x))</th><th>äußere u(x)</th><th>innere v(x)</th><th>v(u(x))</th></tr>
+<tr><td>3(cos x)<sup>2</sup></td><td>3x<sup>2</sup></td><td>cos(x)</td><td>cos(3x<sup>2</sup>)</td></tr>
+<tr><td>e<sup>x²−1</sup></td><td>e<sup>x</sup></td><td>x<sup>2</sup> − 1</td><td>(e<sup>x</sup>)<sup>2</sup> − 1 = e<sup>2x</sup> − 1</td></tr>
+<tr><td>√(sin x)</td><td>√x</td><td>sin(x)</td><td>sin(√x)</td></tr>
+<tr><td>−sin(x<sup>3</sup>)</td><td>−sin(x)</td><td>x<sup>3</sup></td><td>(−sin x)<sup>3</sup></td></tr></table></div>
+<p><b>So bildest du v(u(x)):</b> Nimm v und ersetze dort jedes x durch den ganzen Term u(x).</p>
+<h4>Die Reihenfolge ist wichtig</h4>
+<p>Mit u(x) = x<sup>2</sup> und v(x) = e<sup>x</sup> gilt u(v(x)) = (e<sup>x</sup>)<sup>2</sup> = e<sup>2x</sup>, aber v(u(x)) = e<sup>x²</sup>. Für x = 1: e<sup>2</sup> ≈ 7,39, aber e<sup>1</sup> ≈ 2,72. Also sind die beiden Funktionen <b>nicht gleich</b>. Ein einziges Gegenbeispiel reicht, um „sind identisch“ zu widerlegen.</p>
+<h4>Dreifache Verkettung u(v(w(x)))</h4>
+<p>Von innen nach außen lesen: w zuerst, dann v, dann u. Beispiel: (e<sup>cos x</sup>)<sup>3</sup> − 2 mit w(x) = cos(x), v(x) = e<sup>x</sup> und u(x) = x<sup>3</sup> − 2. Prüfen: u(v(w(x))) = (e<sup>cos x</sup>)<sup>3</sup> − 2 ✓</p>
+<p class="note">Kommt derselbe innere Teil mehrmals vor, z. B. 2(e<sup>cos x</sup>)<sup>2</sup> + e<sup>cos x</sup>, ersetzt du ihn gedanklich durch ein „x“: Übrig bleibt die äußere Funktion u(x) = 2x<sup>2</sup> + x.</p>
+<div class="tip"><b class="t">Typische Fehler</b><p>Ein Faktor oder Minus vor der Klammer gehört zur <b>äußeren</b> Funktion: Bei 0,5(sin x)<sup>−3</sup> ist u(x) = 0,5x<sup>−3</sup>, nicht x<sup>−3</sup>. Bei −cos(x<sup>−2</sup>) ist u(x) = −cos(x). Außerdem: u und v vertauscht.</p></div>
+<div class="merke"><b class="t">Merke</b><p>u(v(x)): v ist innen, u ist außen. v(u(x)) entsteht, wenn man u in v einsetzt – das ist fast immer eine andere Funktion.</p></div>`},
+  {thema:"regel",titel:"3 · Kettenregel und Produktregel",checkliste:"8–10, 16",html:`
+<h4>Kettenregel – für Verkettungen</h4>
+<div class="formula">f(x) = u(v(x)) &nbsp;⇒&nbsp; f′(x) = u′(v(x)) · v′(x)</div>
+<p>In Worten: <b>äußere Ableitung</b> (die innere Funktion bleibt drin stehen) <b>mal innere Ableitung</b>.</p>
+<div class="tbl"><table><tr><th>f(x)</th><th>innen v, v′</th><th>außen u, u′</th><th>f′(x)</th></tr>
+<tr><td>e<sup>2x²+x</sup></td><td>2x<sup>2</sup>+x, 4x+1</td><td>e<sup>x</sup>, e<sup>x</sup></td><td>(4x+1) · e<sup>2x²+x</sup></td></tr>
+<tr><td>cos(3x<sup>2</sup>)</td><td>3x<sup>2</sup>, 6x</td><td>cos x, −sin x</td><td>−6x · sin(3x<sup>2</sup>)</td></tr>
+<tr><td>(3x − 1)<sup>5</sup></td><td>3x − 1, 3</td><td>x<sup>5</sup>, 5x<sup>4</sup></td><td>15(3x − 1)<sup>4</sup></td></tr></table></div>
+<p class="note">Sonderfall, den du auswendig können solltest: (e<sup>kx</sup>)′ = k · e<sup>kx</sup> und (sin(kx))′ = k · cos(kx).</p>
+<h4>Produktregel – für „Funktion mal Funktion“</h4>
+<div class="formula">f(x) = u(x) · v(x) &nbsp;⇒&nbsp; f′(x) = u′(x) · v(x) + u(x) · v′(x)</div>
+<p>Beispiel: f(x) = (2x + 5) · e<sup>x</sup> mit u = 2x + 5, u′ = 2, v = e<sup>x</sup>, v′ = e<sup>x</sup>:</p>
+<div class="formula">f′(x) = 2 · e<sup>x</sup> + (2x + 5) · e<sup>x</sup> = (2x + 7) · e<sup>x</sup></div>
+<p>Zum Schluss e<sup>x</sup> <b>ausklammern</b> – dann sieht man das Ergebnis viel besser.</p>
+<h4>Beides zusammen</h4>
+<p>f(t) = 6000t · e<sup>−0,5t</sup> ist ein Produkt. Für v = e<sup>−0,5t</sup> braucht man zusätzlich die Kettenregel: v′ = −0,5e<sup>−0,5t</sup>.</p>
+<div class="formula">f′(t) = 6000 · e<sup>−0,5t</sup> + 6000t · (−0,5e<sup>−0,5t</sup>) = (6000 − 3000t) · e<sup>−0,5t</sup></div>
+<p class="note">Genau diese Ableitung ist in Aufgabe 4 der Probeklausur vorgegeben – jetzt weißt du, wo sie herkommt.</p>
+<h4>Welche Regel?</h4>
+<div class="tbl"><table><tr><th>Du siehst …</th><th>Regel</th></tr>
+<tr><td>nur Summen von x<sup>n</sup>, sin, cos, e<sup>x</sup> mit Zahlen davor</td><td>Potenz-, Faktor-, Summenregel</td></tr>
+<tr><td>eine Funktion steckt <i>in</i> einer anderen: e<sup>x³−x</sup>, sin(−0,5x), (3x−1)<sup>5</sup></td><td>Kettenregel</td></tr>
+<tr><td>zwei Teile mit x werden <i>multipliziert</i>: (x+2) · e<sup>x</sup>, x · sin(x)</td><td>Produktregel</td></tr>
+<tr><td>Produkt, und ein Faktor ist verkettet: x<sup>2</sup> · e<sup>−x</sup></td><td>Produkt- und Kettenregel</td></tr></table></div>
+<div class="tip"><b class="t">Typische Fehler</b><p>Bei 5e<sup>x</sup> die Produktregel nehmen (5 ist nur ein Faktor) · bei der Kettenregel die innere Ableitung vergessen · beim Produkt einfach u′ · v′ rechnen.</p></div>
+<div class="tip"><b class="t">Aufpassen: g′(x) = 4 oder g′(4)?</b><p><b>g′(4)</b> ist die Steigung <i>an der Stelle 4</i> (x = 4 einsetzen). <b>g′(x) = 4</b> ist eine Gleichung: Man sucht die Stellen, an denen die Steigung 4 <i>ist</i>.</p></div>
+<div class="merke"><b class="t">Merke</b><p>Kette: außen ableiten, innen stehen lassen, mal innere Ableitung. Produkt: „erster abgeleitet mal zweiter plus erster mal zweiter abgeleitet“. Gemeinsamen e-Faktor ausklammern.</p></div>`},
+  {thema:"anw",titel:"4 · Anwendung: Änderungsrate mit e-Funktion",checkliste:"11–15",html:`
+<p>In Sachaufgaben beschreibt f(t) oft eine <b>Änderungsrate</b>, z. B. Käufer <i>pro Monat</i>. Dann gilt:</p>
+<div class="tbl"><table><tr><th>Frage</th><th>Was du rechnest</th></tr>
+<tr><td>Wie groß ist die Rate zum Zeitpunkt t₀?</td><td>f(t₀) einsetzen, Einheit dazuschreiben</td></tr>
+<tr><td>Wann ist die Rate maximal?</td><td>f′(t) = 0 und f″(t₀) &lt; 0 (Hochpunkt von f)</td></tr>
+<tr><td>Wann nimmt die Rate am stärksten ab?</td><td>f″(t) = 0 und f‴(t₀) ≠ 0 (Wendestelle; dort ist f′ am kleinsten)</td></tr>
+<tr><td>Wann ist die Rate größer als ein Wert?</td><td>f(t) &gt; Wert näherungsweise mit Wertetabelle</td></tr></table></div>
+<h4>Satz vom Nullprodukt</h4>
+<p>Ein Produkt ist null, wenn ein Faktor null ist. e<sup>…</sup> ist <b>nie</b> null (immer positiv). Bei (6000 − 3000t) · e<sup>−0,5t</sup> = 0 reicht also 6000 − 3000t = 0.</p>
+<h4>Durchgerechnetes Beispiel: Besucher im Freizeitpark</h4>
+<p>f(t) = 2000t · e<sup>−t</sup> (t in Stunden nach Öffnung, f(t) in Besuchern pro Stunde) mit<br>
+f′(t) = (2000 − 2000t) · e<sup>−t</sup>, f″(t) = (−4000 + 2000t) · e<sup>−t</sup>, f‴(t) = (6000 − 2000t) · e<sup>−t</sup>.</p>
+<ol>
+<li><b>Funktionswert</b>: f(0) = 0 – bei Öffnung kommen noch keine Besucher an. f(1) = 2000 · e<sup>−1</sup> ≈ 736 Besucher pro Stunde.</li>
+<li><b>Maximum</b>: f′(t) = 0 ⇔ 2000 − 2000t = 0 ⇔ t = 1. f″(1) = −2000 · e<sup>−1</sup> ≈ −736 &lt; 0 ⇒ Hochpunkt. Eine Stunde nach Öffnung kommen am meisten Besucher pro Stunde, etwa 736.</li>
+<li><b>Stärkste Abnahme</b>: f″(t) = 0 ⇔ −4000 + 2000t = 0 ⇔ t = 2. f‴(2) = 2000 · e<sup>−2</sup> ≈ 271 ≠ 0 (sogar &gt; 0, also hat f′ dort ein Minimum). Zwei Stunden nach Öffnung nimmt die Besucherrate am stärksten ab, um f′(2) ≈ −271 Besucher pro Stunde je Stunde.</li>
+<li><b>Mehr als 600 Besucher pro Stunde?</b> Wertetabelle im WTR: f(0,4) ≈ 536, f(0,5) ≈ 607 … f(1,7) ≈ 621, f(1,8) ≈ 595. Also etwa zwischen 0,5 und 1,8 Stunden nach Öffnung.</li></ol>
+${GRAPH_BSP}
+<h4>So gehst du beim „näherungsweise“ vor</h4>
+<ol><li>Mit dem WTR (Tabellen-Modus) eine Wertetabelle für f(t) machen, z. B. Schrittweite 1.</li><li>Ablesen, zwischen welchen Werten f(t) über die Grenze steigt und wieder darunter fällt.</li><li>In diesen Bereichen mit kleinerer Schrittweite (0,1) weiter eingrenzen.</li><li>Ergebnis als Zeitraum mit Einheit angeben.</li></ol>
+<h4>So skizzierst du</h4>
+<p>Wertetabelle (ganze Zahlen reichen), Achsen beschriften (mit Einheit), Hochpunkt und Wendepunkt einzeichnen, Punkte mit einer glatten Kurve verbinden. Der Graph startet im Ursprung, steigt steil an, hat den Hochpunkt und fällt dann flacher werdend gegen null.</p>
+<div class="tip"><b class="t">Typische Fehler</b><p>f(12) ≈ 178 als „178 Käufer insgesamt“ gedeutet – richtig ist „178 Käufer <i>pro Monat</i>“ · bei der stärksten Abnahme f′ = 0 gesetzt (das ist das Maximum!) · hinreichende Bedingung vergessen · Einheiten weggelassen.</p></div>
+<div class="merke"><b class="t">Merke</b><p>Höchste Rate: f′ = 0, f″ &lt; 0. Stärkste Abnahme: f″ = 0, f‴ ≠ 0 (f‴ &gt; 0). Immer mit Einheit und Satz antworten.</p></div>`}],
+
+ zuordnungen:[
+  {id:"wfg",titel:"Wahr oder falsch? Ableitungen",thema:"grund",hinweis:"Stimmt die Ableitung?",
+   optionen:[{k:"W",l:"wahr"},{k:"F",l:"falsch"}],
+   items:[
+    {t:"(cos x)′ = sin x",a:"F",e:"Die Ableitung von cos x ist −sin x."},
+    {t:"(eˣ)′ = eˣ",a:"W",e:"Die e-Funktion ist ihre eigene Ableitung."},
+    {t:"(4)′ = 0",a:"W",e:"Konstanten fallen beim Ableiten weg."},
+    {t:"(x⁻¹)′ = −x⁻²",a:"W",e:"Exponent −1 nach vorne, −1 − 1 = −2."},
+    {t:"(x⁻¹)′ = −x⁰",a:"F",e:"−1 − 1 ist −2, nicht 0. Richtig: −x⁻²."},
+    {t:"(√x)′ = 0,5 · x^(−0,5)",a:"W",e:"√x = x^0,5, also 0,5 · x^(0,5−1) = 0,5 · x^(−0,5)."},
+    {t:"(2x⁻¹)′ = −2x⁻²",a:"W",e:"Faktor 2 bleibt, (x⁻¹)′ = −x⁻²."},
+    {t:"(sin x)′ = cos x",a:"W",e:"Ableitungskreis: sin → cos."},
+    {t:"(−cos x)′ = sin x",a:"W",e:"(cos x)′ = −sin x, mit dem Minus davor wird es +sin x."},
+    {t:"(0,5eˣ)′ = 0,5eˣ",a:"W",e:"Faktorregel: 0,5 bleibt stehen."},
+    {t:"(x^3,5)′ = 3,5 · x^2,5",a:"W",e:"Potenzregel gilt auch für Kommazahlen."},
+    {t:"(3,5x²)′ = 3,5x",a:"F",e:"3,5 · 2 = 7, also 7x."},
+    {t:"(x²)′ = 2x²",a:"F",e:"Der Exponent wird um 1 kleiner: 2x."},
+    {t:"Die 2. Ableitung von sin x ist −sin x",a:"W",e:"sin → cos → −sin."},
+    {t:"(−2x⁴ + 4)′ = −8x³ + 4",a:"F",e:"Die Konstante 4 fällt weg: −8x³."},
+    {t:"(−2x⁻²)′ = 4x⁻³",a:"W",e:"−2 · (−2) = 4 und −2 − 1 = −3."}]},
+  {id:"wfv",titel:"Wahr oder falsch? Verkettung",thema:"verk",hinweis:"Stimmt die Aussage?",
+   optionen:[{k:"W",l:"wahr"},{k:"F",l:"falsch"}],
+   items:[
+    {t:"u(v(x)) und v(u(x)) sind immer gleich.",a:"F",e:"Gegenbeispiel u = x², v = eˣ: e^(2x) ≠ e^(x²)."},
+    {t:"Bei u(v(x)) ist v die innere Funktion.",a:"W",e:"v wird zuerst ausgerechnet."},
+    {t:"Bei f(x) = 3(cos x)² ist cos(x) die innere Funktion.",a:"W",e:"Zuerst cos x, dann quadrieren und mal 3."},
+    {t:"Bei f(x) = 3(cos x)² ist x² die äußere Funktion.",a:"F",e:"Der Faktor 3 gehört dazu: u(x) = 3x²."},
+    {t:"Bei f(x) = −sin(x³) ist −sin(x) die innere Funktion.",a:"F",e:"Innen ist x³, außen −sin(x)."},
+    {t:"Bei e^(x²−1) ist x² − 1 die innere Funktion.",a:"W",e:"Der Exponent wird zuerst ausgerechnet."},
+    {t:"Bei e^(x²−1) ist eˣ die innere Funktion.",a:"F",e:"eˣ ist außen, x² − 1 innen."},
+    {t:"Bei sin(4x) ist 4x die innere Funktion.",a:"W",e:"Zuerst 4x, dann den Sinus."},
+    {t:"Für u(x) = x² und v(x) = eˣ ist u(v(x)) = e^(x²).",a:"F",e:"u(v(x)) = (eˣ)² = e^(2x). e^(x²) ist v(u(x))."},
+    {t:"Für u(x) = x² und v(x) = eˣ ist v(u(x)) = e^(x²).",a:"W",e:"x² wird in eˣ eingesetzt."},
+    {t:"(e^(cos x))³ − 2 lässt sich als u(v(w(x))) mit w = cos x, v = eˣ, u = x³ − 2 schreiben.",a:"W",e:"Von innen: cos, dann e hoch, dann hoch 3 minus 2."},
+    {t:"Bei einer Verkettung rechnet man die äußere Funktion zuerst aus.",a:"F",e:"Zuerst die innere, dann die äußere."},
+    {t:"Bei 4√(sin x) ist u(x) = 4√x.",a:"W",e:"Der Faktor 4 und die Wurzel sind außen, sin x innen."},
+    {t:"Für u(x) = x + 1 und v(x) = x² ist u(v(x)) = (x + 1)².",a:"F",e:"u(v(x)) = x² + 1. (x + 1)² ist v(u(x))."}]},
+  {id:"regelwahl",titel:"Welche Ableitungsregel?",thema:"regel",hinweis:"Welche Regel brauchst du für die 1. Ableitung?",
+   optionen:[{k:"S",l:"Potenz-/Summenregel reicht"},{k:"K",l:"Kettenregel"},{k:"P",l:"Produktregel"},{k:"PK",l:"Produkt- und Kettenregel"}],
+   items:[
+    {t:"f(x) = e^(x³ − x)",a:"K",e:"x³ − x steckt im Exponenten der e-Funktion."},
+    {t:"f(x) = sin(−0,5x)",a:"K",e:"−0,5x steckt im Sinus, innere Ableitung −0,5."},
+    {t:"f(x) = (x + 2) · eˣ",a:"P",e:"Zwei Teile mit x werden multipliziert."},
+    {t:"f(x) = −2x⁴ + 3,5x² + 4",a:"S",e:"Nur Potenzen mit Faktoren und eine Konstante."},
+    {t:"f(x) = 2x⁻¹ + cos(x)",a:"S",e:"Summe von Grundfunktionen."},
+    {t:"f(x) = x · sin(x)",a:"P",e:"x mal sin(x)."},
+    {t:"f(x) = (3x − 1)⁵",a:"K",e:"3x − 1 steckt in der Potenz."},
+    {t:"f(x) = 2√(eˣ)",a:"K",e:"eˣ steckt in der Wurzel."},
+    {t:"f(x) = x² · e^(−x)",a:"PK",e:"Produkt, und e^(−x) braucht die Kettenregel (innere Ableitung −1)."},
+    {t:"f(x) = 5eˣ",a:"S",e:"5 ist nur ein Faktor, kein Produkt zweier x-Funktionen."},
+    {t:"f(x) = eˣ · cos(x)",a:"P",e:"Zwei Funktionen von x multipliziert."},
+    {t:"f(t) = 6000t · e^(−0,5t)",a:"PK",e:"Produkt, und e^(−0,5t) braucht die Kettenregel."},
+    {t:"f(x) = cos(x²)",a:"K",e:"x² steckt im Kosinus."},
+    {t:"f(x) = x^3,5 − 0,5eˣ",a:"S",e:"Summe aus Potenz und e-Funktion mit Faktor."},
+    {t:"f(x) = 0,5 · (sin x)⁻³",a:"K",e:"sin x steckt in der Potenz."},
+    {t:"f(x) = sin(x) + eˣ",a:"S",e:"Nur eine Summe."},
+    {t:"f(x) = x⁴ · cos(x)",a:"P",e:"x⁴ mal cos(x)."},
+    {t:"f(x) = e^(2x)",a:"K",e:"2x im Exponenten, innere Ableitung 2."},
+    {t:"f(x) = 3 / x",a:"S",e:"3x⁻¹ – Potenzregel."},
+    {t:"f(x) = x · e^(x²)",a:"PK",e:"Produkt, und e^(x²) braucht die Kettenregel."}]},
+  {id:"wfa",titel:"Wahr oder falsch? Sachaufgabe",thema:"anw",hinweis:"f(t) ist die Änderungsrate (z. B. Käufer pro Monat). Stimmt die Aussage?",
+   optionen:[{k:"W",l:"wahr"},{k:"F",l:"falsch"}],
+   items:[
+    {t:"f′(t) = 0 ist die notwendige Bedingung für ein Extremum.",a:"W",e:"An Hoch- und Tiefpunkten ist die Steigung 0."},
+    {t:"Gilt f′(2) = 0 und f″(2) < 0, liegt bei t = 2 ein Hochpunkt.",a:"W",e:"f″ < 0 heißt Rechtskurve, also Hochpunkt."},
+    {t:"Gilt f′(t₀) = 0 und f″(t₀) > 0, liegt bei t₀ ein Hochpunkt.",a:"F",e:"f″ > 0 ist ein Tiefpunkt."},
+    {t:"Die stärkste Abnahme von f liegt dort, wo f′ am kleinsten ist.",a:"W",e:"Abnahme = negative Steigung; am stärksten, wo f′ minimal ist."},
+    {t:"Für die stärkste Abnahme setzt man f′(t) = 0.",a:"F",e:"f′ = 0 liefert das Maximum. Für die stärkste Abnahme: f″ = 0."},
+    {t:"Für eine Wendestelle braucht man f″(t) = 0 und f‴(t) ≠ 0.",a:"W",e:"Notwendige und hinreichende Bedingung."},
+    {t:"e^(−0,5t) kann null werden.",a:"F",e:"e-Potenzen sind immer positiv."},
+    {t:"f(0) = 0 heißt: Bei Einführung kauft noch niemand die App.",a:"W",e:"Die Rate ist zu Beginn 0 Käufer pro Monat."},
+    {t:"f(12) ≈ 178 heißt: Nach 12 Monaten hat die App insgesamt 178 Käufer.",a:"F",e:"f ist eine Rate: etwa 178 Käufer pro Monat."},
+    {t:"Mit g′(x) = 4 berechnet man die Steigung an der Stelle 4.",a:"F",e:"Die Steigung an der Stelle 4 ist g′(4)."},
+    {t:"Bei (6000 − 3000t) · e^(−0,5t) = 0 reicht es, 6000 − 3000t = 0 zu lösen.",a:"W",e:"Satz vom Nullprodukt, die e-Potenz wird nie 0."},
+    {t:"Am Hochpunkt von f ist die Änderungsrate am größten.",a:"W",e:"f ist ja die Änderungsrate."},
+    {t:"Ist f′(t) > 0, nimmt f zu.",a:"W",e:"Positive Steigung heißt steigend."},
+    {t:"Am Wendepunkt ist immer f′(t) = 0.",a:"F",e:"Am Wendepunkt ist f″ = 0; f′ ist dort meist nicht 0."},
+    {t:"Ist f″(4) = 0 und f‴(4) > 0, hat f′ bei t = 4 ein Minimum.",a:"W",e:"f‴ ist die 2. Ableitung von f′; positiv heißt Minimum von f′."}]}],
+
+ mc:[
+  {id:"m1",thema:"grund",frage:"f(x) = −2x⁴ + 3,5x² + 4. Was ist f′(x)?",antworten:["−8x³ + 7x","−8x³ + 7x + 4","−8x⁴ + 7x²","−2x³ + 3,5x"],erklaerung:"Potenzregel je Summand: −2 · 4x³ + 3,5 · 2x; die 4 fällt weg."},
+  {id:"m2",thema:"grund",frage:"g(x) = 2x⁻¹. Was ist g′(x)?",antworten:["−2x⁻²","2x⁻²","−2x⁰","−x⁻²"],erklaerung:"2 · (−1) = −2 und −1 − 1 = −2."},
+  {id:"m3",thema:"grund",frage:"h(x) = x^3,5. Was ist h′(x)?",antworten:["3,5 · x^2,5","3,5 · x^4,5","x^2,5","2,5 · x^3,5"],erklaerung:"Exponent 3,5 nach vorne, neuer Exponent 2,5."},
+  {id:"m4",thema:"grund",frage:"Was ist die Ableitung von cos(x)?",antworten:["−sin(x)","sin(x)","−cos(x)","cos(x)"],erklaerung:"Ableitungskreis: cos → −sin."},
+  {id:"m5",thema:"grund",frage:"Wie schreibt man √x als Potenz?",antworten:["x^0,5","x²","x^(−0,5)","0,5x"],erklaerung:"Die Quadratwurzel ist hoch ½ = 0,5."},
+  {id:"m6",thema:"grund",frage:"g′(x) = −2x⁻² − sin(x). Was ist g″(x)?",antworten:["4x⁻³ − cos(x)","−4x⁻³ − cos(x)","4x⁻³ + cos(x)","−2x⁻³ − cos(x)"],erklaerung:"−2 · (−2) = 4, Exponent −3; (−sin x)′ = −cos x."},
+  {id:"m7",thema:"verk",frage:"f(x) = 3(cos x)² = u(v(x)). Welche Zerlegung stimmt?",antworten:["u(x) = 3x², v(x) = cos(x)","u(x) = cos(x), v(x) = 3x²","u(x) = x², v(x) = 3cos(x)","u(x) = 3cos(x), v(x) = x²"],erklaerung:"Innen cos x, außen „quadrieren und mal 3“. (Die dritte Antwort ergäbe 9(cos x)².)"},
+  {id:"m8",thema:"verk",frage:"u(x) = 4√x und v(x) = sin(x). Was ist v(u(x))?",antworten:["sin(4√x)","4√(sin x)","4sin(√x)","√(4sin x)"],erklaerung:"u in v einsetzen: sin( u(x) ) = sin(4√x)."},
+  {id:"m9",thema:"verk",frage:"u(x) = x² und v(x) = 3x + 1. Was ist u(v(x))?",antworten:["(3x + 1)²","3x² + 1","9x + 1","(3x + 1) · x²"],erklaerung:"v in u einsetzen: (3x + 1)²."},
+  {id:"m10",thema:"verk",frage:"Welche Funktion ist bei f(x) = e^(x² − 1) die innere?",antworten:["x² − 1","eˣ","e^(x²)","2x"],erklaerung:"Der Exponent wird zuerst ausgerechnet."},
+  {id:"m11",thema:"regel",frage:"Wie lautet die Kettenregel für f(x) = u(v(x))?",antworten:["f′(x) = u′(v(x)) · v′(x)","f′(x) = u′(x) · v′(x)","f′(x) = u′(v′(x))","f′(x) = u(v(x)) · v′(x)"],erklaerung:"Äußere Ableitung (innen bleibt stehen) mal innere Ableitung."},
+  {id:"m12",thema:"regel",frage:"Wie lautet die Produktregel für f(x) = u(x) · v(x)?",antworten:["f′ = u′ · v + u · v′","f′ = u′ · v′","f′ = u′ · v − u · v′","f′ = u · v′"],erklaerung:"Erster abgeleitet mal zweiter plus erster mal zweiter abgeleitet."},
+  {id:"m13",thema:"regel",frage:"f(x) = e^(2x² + x). Was ist f′(x)?",antworten:["(4x + 1) · e^(2x² + x)","e^(2x² + x)","(2x² + x) · e^(4x + 1)","(4x + 1) · eˣ"],erklaerung:"Kettenregel: e-Potenz bleibt, mal innere Ableitung 4x + 1."},
+  {id:"m14",thema:"regel",frage:"f(x) = sin(3x). Was ist f′(x)?",antworten:["3 · cos(3x)","cos(3x)","−3 · cos(3x)","3 · sin(3x)"],erklaerung:"Äußere Ableitung cos(3x), innere Ableitung 3."},
+  {id:"m15",thema:"regel",frage:"f(x) = (2x + 5) · eˣ. Was ist f′(x)?",antworten:["(2x + 7) · eˣ","2 · eˣ","(2x + 5) · eˣ","(2x + 3) · eˣ"],erklaerung:"2eˣ + (2x + 5)eˣ = (2x + 7)eˣ."},
+  {id:"m16",thema:"regel",frage:"g(x) = v(x) · w(x). Wie berechnet man die Steigung von g an der Stelle 4?",antworten:["g′(4) ausrechnen (vorher g′ mit der Produktregel bilden)","die Gleichung g′(x) = 4 lösen","g(4) ausrechnen","v′(4) · w′(4) ausrechnen"],erklaerung:"Steigung an der Stelle 4 = g′(4); g′ = v′w + vw′."},
+  {id:"m17",thema:"anw",frage:"f(t) = 6000t · e^(−0,5t), f′(t) = (6000 − 3000t) · e^(−0,5t). Wann ist f maximal?",antworten:["t = 2","t = 4","t = 0","t = 12"],erklaerung:"6000 − 3000t = 0 ⇒ t = 2 (und f″(2) < 0)."},
+  {id:"m18",thema:"anw",frage:"Welche Bedingungen gehören zur stärksten Abnahme von f?",antworten:["f″(t) = 0 und f‴(t) > 0","f′(t) = 0 und f″(t) < 0","f(t) = 0","f″(t) = 0 und f‴(t) < 0"],erklaerung:"Stärkste Abnahme = Minimum von f′; dafür f″ = 0 und f‴ > 0. (f‴ < 0 wäre die stärkste Zunahme.)"},
+  {id:"m19",thema:"anw",frage:"f(t) in Käufern pro Monat. Welche Einheit hat f(12) ≈ 178?",antworten:["Käufer pro Monat","Käufer insgesamt","Monate","Euro"],erklaerung:"Ein Funktionswert hat die Einheit von f."},
+  {id:"m20",thema:"anw",frage:"Warum reicht es bei (6000 − 3000t) · e^(−0,5t) = 0, nur 6000 − 3000t = 0 zu lösen?",antworten:["Weil e^(−0,5t) nie null wird (Satz vom Nullprodukt)","Weil e^(−0,5t) immer 1 ist","Weil man e-Funktionen weglassen darf","Weil t immer 2 ist"],erklaerung:"Ein Produkt ist 0, wenn ein Faktor 0 ist – und e-Potenzen sind immer positiv."}],
+
+ texte:[
+  /* Original-Probeklausur */
+  {id:"o1a",thema:"grund",frage:"<b>1a)</b> Bestimme die 1. und 2. Ableitung von f(x) = −2x<sup>4</sup> + 3,5x<sup>2</sup> + 4.",punkte:2,muster:`f′(x) = −8x<sup>3</sup> + 7x<br>f″(x) = −24x<sup>2</sup> + 7<p class="note">Je 1 BE pro Ableitung.</p>`},
+  {id:"o1b",thema:"grund",frage:"<b>1b)</b> Bestimme die 1. und 2. Ableitung von g(x) = 2x<sup>−1</sup> + cos(x).",punkte:2,muster:`g′(x) = −2x<sup>−2</sup> − sin(x)<br>g″(x) = 4x<sup>−3</sup> − cos(x)<p class="note">Je 1 BE pro Ableitung.</p>`},
+  {id:"o1c",thema:"grund",frage:"<b>1c)</b> Bestimme die 1. und 2. Ableitung von h(x) = x<sup>3,5</sup> − 0,5e<sup>x</sup>.",punkte:2,muster:`h′(x) = 3,5x<sup>2,5</sup> − 0,5e<sup>x</sup><br>h″(x) = 8,75x<sup>1,5</sup> − 0,5e<sup>x</sup><p class="note">Je 1 BE pro Ableitung. 3,5 · 2,5 = 8,75.</p>`},
+  {id:"o2a",thema:"verk",frage:"<b>2a)</b> f(x) = 0,5(sin(x))<sup>−3</sup> = u(v(x)). Gib u und v an und bestimme g(x) = v(u(x)).",punkte:3,muster:`u(x) = 0,5x<sup>−3</sup> · v(x) = sin(x)<br>g(x) = v(u(x)) = sin(0,5x<sup>−3</sup>)<p class="note">Je 1 BE für u, v und g.</p>`},
+  {id:"o2b",thema:"verk",frage:"<b>2b)</b> f(x) = 2√(e<sup>x</sup>) = u(v(x)). Gib u und v an und bestimme g(x) = v(u(x)).",punkte:3,muster:`u(x) = 2√x · v(x) = e<sup>x</sup><br>g(x) = v(u(x)) = e<sup>2√x</sup><p class="note">Je 1 BE für u, v und g.</p>`},
+  {id:"o2d",thema:"verk",frage:"<b>2d)</b> f(x) = −cos(x<sup>−2</sup>) = u(v(x)). Gib u und v an und bestimme g(x) = v(u(x)).",punkte:3,muster:`u(x) = −cos(x) · v(x) = x<sup>−2</sup><br>g(x) = v(u(x)) = (−cos(x))<sup>−2</sup><p class="note">Je 1 BE für u, v und g. (Da das Quadrat das Minus schluckt, ist das auch gleich (cos x)<sup>−2</sup>.)</p>`},
+  {id:"o3a",thema:"regel",frage:"<b>3a)</b> g(x) = e<sup>x³−x</sup>: Welche Ableitungsregel? Bestimme g′(x).",punkte:3,muster:`<b>Kettenregel</b>: innen v(x) = x<sup>3</sup> − x, v′(x) = 3x<sup>2</sup> − 1; außen e<sup>x</sup>.<br>g′(x) = (3x<sup>2</sup> − 1) · e<sup>x³−x</sup><p class="note">1 BE Regel, 2 BE Ableitung.</p>`},
+  {id:"o3b",thema:"regel",frage:"<b>3b)</b> h(x) = sin(−0,5x): Welche Ableitungsregel? Bestimme h′(x).",punkte:3,muster:`<b>Kettenregel</b>: innen −0,5x mit Ableitung −0,5; außen sin, Ableitung cos.<br>h′(x) = −0,5 · cos(−0,5x)<p class="note">1 BE Regel, 2 BE Ableitung. Gleichwertig: −0,5cos(0,5x), weil cos(−a) = cos(a).</p>`},
+  {id:"o3c",thema:"regel",frage:"<b>3c)</b> i(x) = (x + 2) · e<sup>x</sup>: Welche Ableitungsregel? Bestimme i′(x).",punkte:3,muster:`<b>Produktregel</b>: u = x + 2, u′ = 1; v = e<sup>x</sup>, v′ = e<sup>x</sup>.<br>i′(x) = 1 · e<sup>x</sup> + (x + 2) · e<sup>x</sup> = (x + 3) · e<sup>x</sup><p class="note">1 BE Regel, 2 BE Ableitung.</p>`},
+  {id:"o4a",thema:"anw",frage:"<b>4a)</b> Interpretiere f(0) und f(12) im Sachzusammenhang.",punkte:2,muster:`f(0) = 0: Bei der Einführung der App gibt es noch keine Käufer pro Monat.<br>f(12) = 72000 · e<sup>−6</sup> ≈ 178: Ein Jahr nach der Einführung kaufen nur noch etwa 178 Personen pro Monat die App – die Nachfrage ist stark zurückgegangen.<p class="note">Je 1 BE pro Deutung (mit Einheit „pro Monat“).</p>`},
+  {id:"o4b",thema:"anw",frage:"<b>4b)</b> Erläutere, wie man näherungsweise den Zeitraum ermitteln könnte, in dem die lokale Änderungsrate größer als 4000 Käufer pro Monat ist.",punkte:2,muster:`Man sucht die t mit f(t) > 4000. Dazu legt man mit dem WTR eine Wertetabelle für f an (z. B. Schrittweite 1 Monat) und liest ab, wo f über 4000 steigt und wieder darunter fällt: f(1) ≈ 3639, f(2) ≈ 4415, f(3) ≈ 4016, f(4) ≈ 3248. Die Grenzen liegen also zwischen 1 und 2 sowie zwischen 3 und 4 Monaten. Mit feinerer Schrittweite (0,1) eingrenzen: etwa von t ≈ 1,2 bis t ≈ 3,0 Monaten. (Alternativ: Schnittpunkte des Graphen mit der Geraden y = 4000 ablesen.)<p class="note">1 BE Ansatz f(t) > 4000 bzw. Schnitt mit y = 4000, 1 BE Vorgehen mit Wertetabelle/Graph. Ausrechnen war nicht verlangt.</p>`},
+  {id:"o4c",thema:"anw",frage:"<b>4c)</b> Weise mit der hinreichenden Bedingung nach, dass bei t = 2 ein Maximum liegt, und gib den maximalen Wert an.",punkte:2,muster:`f″(2) = (−6000 + 3000) · e<sup>−1</sup> = −3000 · e<sup>−1</sup> ≈ −1104 &lt; 0 ⇒ Hochpunkt.<br>f(2) = 12000 · e<sup>−1</sup> ≈ 4415: Zwei Monate nach Einführung ist die Änderungsrate mit etwa 4415 Käufern pro Monat am größten.<p class="note">1 BE f″(2) &lt; 0, 1 BE Ergebnis mit Deutung. (Die Aufgabenverteilung der BE ist hier geschätzt.)</p>`},
+  {id:"o4d",thema:"anw",frage:"<b>4d)</b> Bestätige t = 4 mit der Bedingung f‴(t) ≠ 0. Bestimme dazu f‴(t).",punkte:3,muster:`Produktregel auf f″(t) = (−6000 + 1500t) · e<sup>−0,5t</sup>:<br>f‴(t) = 1500 · e<sup>−0,5t</sup> + (−6000 + 1500t) · (−0,5) · e<sup>−0,5t</sup> = (4500 − 750t) · e<sup>−0,5t</sup><br>f‴(4) = 1500 · e<sup>−2</sup> ≈ 203 ≠ 0 ✓ (sogar &gt; 0, also Minimum von f′).<br>Vier Monate nach Einführung nimmt die Änderungsrate am stärksten ab, um f′(4) = −6000e<sup>−2</sup> ≈ −812 Käufer pro Monat je Monat.<p class="note">2 BE f‴(t), 1 BE Einsetzen und Folgerung.</p>`},
+  {id:"o4e",thema:"anw",frage:"<b>4e)</b> Skizziere f für das erste Jahr (0 ≤ t ≤ 12) in ein geeignetes Koordinatensystem.",punkte:4,muster:`<div class="tbl"><table><tr><th>t</th><td class="n">0</td><td class="n">1</td><td class="n">2</td><td class="n">3</td><td class="n">4</td><td class="n">6</td><td class="n">8</td><td class="n">10</td><td class="n">12</td></tr><tr><th>f(t)</th><td class="n">0</td><td class="n">3639</td><td class="n">4415</td><td class="n">4016</td><td class="n">3248</td><td class="n">1792</td><td class="n">879</td><td class="n">404</td><td class="n">178</td></tr></table></div>${GRAPH_APP}<p class="note">Bewertung (geschätzt): 1 BE Achsen mit Einheit und passender Skalierung, 1 BE Hochpunkt H(2 | 4415), 1 BE Wendepunkt W(4 | 3248), 1 BE richtiger Verlauf (Start im Ursprung, Abfall gegen 0).</p>`},
+  {id:"o5a",thema:"verk",frage:"<b>Begründung zu 5a)</b> u(v(x)) und v(u(x)) sind identisch?",punkte:1,muster:`<b>Falsch.</b> Verkettungen sind im Allgemeinen nicht vertauschbar. Gegenbeispiel: u(x) = x<sup>2</sup>, v(x) = e<sup>x</sup>: u(v(x)) = e<sup>2x</sup>, aber v(u(x)) = e<sup>x²</sup>. Für x = 1: e<sup>2</sup> ≈ 7,39 ≠ e ≈ 2,72.`},
+  {id:"o5b",thema:"verk",frage:"<b>Begründung zu 5b)</b> f(x) = (e<sup>sin(x)</sup>)<sup>2</sup> + e<sup>sin(x)</sup> + 1 als u(v(w(x)))?",punkte:1,muster:`<b>Wahr.</b> w(x) = sin(x) (trigonometrisch), v(x) = e<sup>x</sup> (e-Funktion), u(x) = x<sup>2</sup> + x + 1 (ganzrational). Dann ist u(v(w(x))) = (e<sup>sin x</sup>)<sup>2</sup> + e<sup>sin x</sup> + 1 = f(x).`},
+  {id:"o5c",thema:"regel",frage:"<b>Begründung zu 5c)</b> g(x) = v(x) · w(x): Mit g′(x) = 4 berechnet man die Steigung an der Stelle 4?",punkte:1,muster:`<b>Falsch.</b> Die Steigung an der Stelle 4 ist g′(4): Man bildet g′ (Produktregel g′ = v′w + vw′) und setzt x = 4 ein. Mit g′(x) = 4 sucht man dagegen die Stellen, an denen die Steigung 4 beträgt.`},
+  /* weitere Textaufgaben für neue Übungsklausuren */
+  {id:"x1",thema:"grund",frage:"Bestimme die 1. und 2. Ableitung von f(x) = 3x<sup>5</sup> − 4x<sup>3</sup> + 2x − 7.",punkte:2,muster:`f′(x) = 15x<sup>4</sup> − 12x<sup>2</sup> + 2<br>f″(x) = 60x<sup>3</sup> − 24x<p class="note">Je 1 BE.</p>`},
+  {id:"x2",thema:"grund",frage:"Bestimme die 1. und 2. Ableitung von g(x) = −3x<sup>−2</sup> + sin(x).",punkte:2,muster:`g′(x) = 6x<sup>−3</sup> + cos(x)<br>g″(x) = −18x<sup>−4</sup> − sin(x)<p class="note">Je 1 BE.</p>`},
+  {id:"x3",thema:"grund",frage:"Bestimme die 1. und 2. Ableitung von h(x) = 4√x + 2e<sup>x</sup>.",punkte:2,muster:`Umschreiben: h(x) = 4x<sup>0,5</sup> + 2e<sup>x</sup><br>h′(x) = 2x<sup>−0,5</sup> + 2e<sup>x</sup><br>h″(x) = −x<sup>−1,5</sup> + 2e<sup>x</sup><p class="note">Je 1 BE.</p>`},
+  {id:"x4",thema:"verk",frage:"f(x) = 3(cos(x))<sup>2</sup> = u(v(x)). Gib u und v an und bestimme v(u(x)).",punkte:3,muster:`u(x) = 3x<sup>2</sup>, v(x) = cos(x), v(u(x)) = cos(3x<sup>2</sup>)<p class="note">Je 1 BE.</p>`},
+  {id:"x5",thema:"verk",frage:"f(x) = e<sup>x²−1</sup> = u(v(x)). Gib u und v an und bestimme v(u(x)).",punkte:3,muster:`u(x) = e<sup>x</sup>, v(x) = x<sup>2</sup> − 1, v(u(x)) = (e<sup>x</sup>)<sup>2</sup> − 1 = e<sup>2x</sup> − 1<p class="note">Je 1 BE.</p>`},
+  {id:"x6",thema:"verk",frage:"f(x) = 4√(sin(x)) = u(v(x)). Gib u und v an und bestimme v(u(x)).",punkte:3,muster:`u(x) = 4√x, v(x) = sin(x), v(u(x)) = sin(4√x)<p class="note">Je 1 BE.</p>`},
+  {id:"x7",thema:"verk",frage:"Entscheide und begründe: f(x) = 2(e<sup>cos(x)</sup>)<sup>2</sup> − e<sup>cos(x)</sup> könnte ein Beispiel für u(v(w(x))) mit ganzrationalem u, e-Funktion v und trigonometrischem w sein.",punkte:2,muster:`<b>Wahr.</b> w(x) = cos(x), v(x) = e<sup>x</sup>, u(x) = 2x<sup>2</sup> − x. Dann u(v(w(x))) = 2(e<sup>cos x</sup>)<sup>2</sup> − e<sup>cos x</sup> = f(x).<p class="note">1 BE Entscheidung, 1 BE Zerlegung.</p>`},
+  {id:"x8",thema:"verk",frage:"Entscheide und begründe: Für u(x) = x + 1 und v(x) = x<sup>2</sup> gilt u(v(x)) = v(u(x)).",punkte:2,muster:`<b>Falsch.</b> u(v(x)) = x<sup>2</sup> + 1, v(u(x)) = (x + 1)<sup>2</sup> = x<sup>2</sup> + 2x + 1. Für x = 1: 2 ≠ 4.<p class="note">1 BE Entscheidung, 1 BE Begründung.</p>`},
+  {id:"x9",thema:"regel",frage:"f(x) = x<sup>2</sup> · e<sup>x</sup>: Welche Regel? Bestimme f′(x).",punkte:3,muster:`<b>Produktregel</b>: f′(x) = 2x · e<sup>x</sup> + x<sup>2</sup> · e<sup>x</sup> = (x<sup>2</sup> + 2x) · e<sup>x</sup><p class="note">1 BE Regel, 2 BE Ableitung.</p>`},
+  {id:"x10",thema:"regel",frage:"f(x) = cos(3x<sup>2</sup>): Welche Regel? Bestimme f′(x).",punkte:3,muster:`<b>Kettenregel</b>: außen cos → −sin, innen 3x<sup>2</sup> → 6x.<br>f′(x) = −sin(3x<sup>2</sup>) · 6x = −6x · sin(3x<sup>2</sup>)<p class="note">1 BE Regel, 2 BE Ableitung.</p>`},
+  {id:"x11",thema:"regel",frage:"f(x) = (2x − 1) · e<sup>−x</sup>: Welche Regeln? Bestimme f′(x).",punkte:3,muster:`<b>Produkt- und Kettenregel</b>: u = 2x − 1, u′ = 2; v = e<sup>−x</sup>, v′ = −e<sup>−x</sup>.<br>f′(x) = 2e<sup>−x</sup> − (2x − 1)e<sup>−x</sup> = (3 − 2x) · e<sup>−x</sup><p class="note">1 BE Regeln, 2 BE Ableitung.</p>`},
+  {id:"x12",thema:"regel",frage:"Entscheide und begründe: Für g(x) = v(x) · w(x) gilt g′(x) = v′(x) · w′(x).",punkte:2,muster:`<b>Falsch.</b> Für Produkte gilt die Produktregel g′(x) = v′(x) · w(x) + v(x) · w′(x). Gegenbeispiel: g(x) = x · x = x<sup>2</sup> hat g′ = 2x, aber v′ · w′ = 1 · 1 = 1.<p class="note">1 BE Entscheidung, 1 BE Begründung.</p>`},
+  {id:"x13",thema:"anw",frage:"Ein Sportverein wirbt neue Mitglieder. f(t) = 300t · e<sup>−0,25t</sup> (t in Wochen, f(t) in neuen Mitgliedern pro Woche) mit f′(t) = (300 − 75t) · e<sup>−0,25t</sup> und f″(t) = (−150 + 18,75t) · e<sup>−0,25t</sup>. Berechne den Zeitpunkt, an dem die meisten neuen Mitglieder pro Woche kommen, und weise das Maximum nach.",punkte:4,muster:`f′(t) = 0 ⇔ 300 − 75t = 0 ⇔ t = 4 (e-Potenz ≠ 0).<br>f″(4) = (−150 + 75) · e<sup>−1</sup> = −75e<sup>−1</sup> ≈ −27,6 &lt; 0 ⇒ Maximum.<br>f(4) = 1200e<sup>−1</sup> ≈ 441: Nach 4 Wochen kommen mit etwa 441 neuen Mitgliedern pro Woche die meisten.<p class="note">1 BE Ansatz, 1 BE t = 4, 1 BE Nachweis, 1 BE Wert mit Deutung.</p>`},
+  {id:"x14",thema:"anw",frage:"Sportverein wie oben: f″(t) = (−150 + 18,75t) · e<sup>−0,25t</sup>. Berechne, wann die Zahl der neuen Mitglieder pro Woche am stärksten abnimmt, und bestätige das mit f‴(t) ≠ 0.",punkte:4,muster:`f″(t) = 0 ⇔ −150 + 18,75t = 0 ⇔ t = 8.<br>f‴(t) = 18,75e<sup>−0,25t</sup> − 0,25(−150 + 18,75t)e<sup>−0,25t</sup> = (56,25 − 4,6875t) · e<sup>−0,25t</sup><br>f‴(8) = 18,75e<sup>−2</sup> ≈ 2,54 ≠ 0 ✓. Nach 8 Wochen nimmt die Zahl der neuen Mitglieder pro Woche am stärksten ab.<p class="note">1 BE t = 8, 2 BE f‴(t), 1 BE Bestätigung.</p>`},
+  {id:"x15",thema:"anw",frage:"Sportverein wie oben, f(t) = 300t · e<sup>−0,25t</sup>. Berechne f(0) und f(20) und interpretiere die Werte.",punkte:2,muster:`f(0) = 0: Zu Beginn der Werbung kommen noch keine neuen Mitglieder.<br>f(20) = 6000e<sup>−5</sup> ≈ 40: Nach 20 Wochen kommen nur noch etwa 40 neue Mitglieder pro Woche.<p class="note">Je 1 BE.</p>`},
+  {id:"x16",thema:"anw",frage:"Sportverein wie oben. Erläutere, wie man näherungsweise bestimmt, in welchem Zeitraum mehr als 400 neue Mitglieder pro Woche kommen.",punkte:2,muster:`Ansatz f(t) > 400. Wertetabelle mit dem WTR: f(2) ≈ 364, f(3) ≈ 425, … f(6) ≈ 402, f(7) ≈ 365. Die Grenzen liegen zwischen 2 und 3 sowie zwischen 6 und 7 Wochen; mit Schrittweite 0,1 weiter eingrenzen: etwa von t ≈ 2,5 bis t ≈ 6,0 Wochen.<p class="note">1 BE Ansatz, 1 BE Vorgehen.</p>`}],
+
+ rechnen:[
+  {id:"potenz",thema:"grund",titel:"Potenzregel mit allen Exponenten",
+   tipps:["Wurzeln und Brüche zuerst als Potenz schreiben: √x = x^0,5 und a/x = a·x⁻¹.","Faktor: alter Faktor mal alter Exponent.","Neuer Exponent: alter Exponent minus 1 (bei −1 wird daraus −2)."],
+   erzeuge(){const a=pick([-5,-4,-3,-2,2,3,4,5,6,0.5,1.5]),n=pick([2,3,4,5,6,-1,-2,-3,0.5,1.5,2.5,3.5,-0.5]);
+    let disp,um="";
+    if(n===0.5&&Math.random()<0.6){disp=zm(a)+"·√x";um=`${zm(a)}·√x = ${zm(a)}x<sup>0,5</sup><br>`}
+    else if(n===-1&&Math.random()<0.6){disp=zm(a)+"/x";um=`${zm(a)}/x = ${zm(a)}x<sup>−1</sup><br>`}
+    else disp=zm(a)+"x<sup>"+zm(n)+"</sup>";
+    return {frage:`<b data-f="x">${disp}</b> = f(x). Schreibe f′(x) in der Form c · x<sup>k</sup> und gib c und k an.`,
+     felder:[{l:"Faktor c",a:a*n,d:2},{l:"Exponent k",a:n-1,d:1}],
+     weg:`${um}f′(x) = ${zm(a)} · ${zm(n)} · x<sup>${zm(n)}−1</sup> = ${zm(a*n)}x<sup>${zm(n-1)}</sup>`}}},
+  {id:"stelle",thema:"grund",titel:"Ableitung an einer Stelle (ganzrational)",
+   tipps:["Zuerst f′(x) und f″(x) allgemein bilden, dann erst die Zahl einsetzen.","Potenzregel je Summand, die Konstante fällt weg.","Beim Einsetzen negativer Zahlen Klammern setzen: (−2)² = 4."],
+   erzeuge(){const a=pick([-3,-2,-1,1,2,3]),b=rnd(-6,6),c=rnd(-9,9),d=rnd(-9,9),x0=rnd(-3,3);
+    const f1=3*a*x0*x0+2*b*x0+c,f2=6*a*x0+2*b;
+    return {frage:`f(x) = <b data-f="x">${polyStr([a,b,c,d])}</b>. Berechne f′(<b data-x0>${zm(x0)}</b>) und f″(${zm(x0)}).`,
+     felder:[{l:"f′("+zm(x0)+")",a:f1,d:0},{l:"f″("+zm(x0)+")",a:f2,d:0}],
+     weg:`f′(x) = ${polyStr([3*a,2*b,c])} · f″(x) = ${polyStr([6*a,2*b])}<br>f′(${zm(x0)}) = ${zm(f1)} · f″(${zm(x0)}) = ${zm(f2)}`}}},
+  {id:"trig",thema:"grund",titel:"sin, cos und eˣ an der Stelle 0",
+   tipps:["(sin x)′ = cos x, (cos x)′ = −sin x, (eˣ)′ = eˣ.","An der Stelle 0: sin 0 = 0, cos 0 = 1, e⁰ = 1.","Für f″ einfach noch einmal ableiten (Ableitungskreis)."],
+   erzeuge(){const nz=()=>pick([-5,-4,-3,-2,-1,1,2,3,4,5]);const a=nz(),b=nz(),c=nz();
+    const s=(v,first)=>(v<0?(first?"−":" − "):(first?"":" + "))+(Math.abs(v)===1?"":Math.abs(v)+"·");
+    const f=`${s(a,true)}sin(x)${s(b)}cos(x)${s(c)}e<sup>x</sup>`;
+    return {frage:`f(x) = <b data-f="x">${f}</b>. Berechne f′(0) und f″(0).`,
+     felder:[{l:"f′(0)",a:a+c,d:0},{l:"f″(0)",a:-b+c,d:0}],
+     weg:`f′(x) = ${zm(a)}·cos(x) ${b>=0?"−":"+"} ${Math.abs(b)}·sin(x) + ${zm(c)}·e<sup>x</sup> ⇒ f′(0) = ${zm(a)} + ${zm(c)} = ${zm(a+c)}<br>f″(x) = ${zm(-a)}·sin(x) ${b>=0?"−":"+"} ${Math.abs(b)}·cos(x) + ${zm(c)}·e<sup>x</sup> ⇒ f″(0) = ${zm(-b)} + ${zm(c)} = ${zm(-b+c)}`}}},
+  {id:"verkwert",thema:"verk",titel:"Verkettung: Zahlen einsetzen",
+   tipps:["u(v(x₀)): zuerst v(x₀) ausrechnen, das Ergebnis in u einsetzen.","v(u(x₀)): zuerst u(x₀), dann in v einsetzen.","Vergleich: Sind die Ergebnisse verschieden, ist die Reihenfolge wichtig."],
+   erzeuge(){const p=rnd(-5,5),m=pick([-3,-2,2,3]),q=rnd(-4,4),x0=rnd(-3,3);
+    const v0=m*x0+q,u0=x0*x0+p;
+    return {frage:`u(x) = <b data-u>${polyStr([1,0,p])}</b> und v(x) = <b data-v>${lin(m,q)}</b>. Berechne u(v(<b data-x0>${zm(x0)}</b>)) und v(u(${zm(x0)})).`,
+     felder:[{l:"u(v("+zm(x0)+"))",a:v0*v0+p,d:0},{l:"v(u("+zm(x0)+"))",a:m*u0+q,d:0}],
+     weg:`v(${zm(x0)}) = ${zm(v0)} ⇒ u(${zm(v0)}) = ${zm(v0*v0+p)}<br>u(${zm(x0)}) = ${zm(u0)} ⇒ v(${zm(u0)}) = ${zm(m*u0+q)}`}}},
+  {id:"kette",thema:"regel",titel:"Kettenregel an einer Stelle",
+   tipps:["Innere und äußere Funktion bestimmen.","f′(x) = äußere Ableitung (innen bleibt stehen) · innere Ableitung.","Erst ableiten, dann x₀ einsetzen. e⁰ = 1, cos 0 = 1."],
+   erzeuge(){const art=pick(["pot","exp","sin"]);let f,res,x0,weg;
+    if(art==="pot"){const m=pick([2,3,-2]),b=rnd(-3,3),n=pick([2,3,4]);x0=rnd(-1,2);const in0=m*x0+b;res=n*m*Math.pow(in0,n-1);
+     f=`(${lin(m,b)})<sup>${n}</sup>`;weg=`f′(x) = ${n}·(${lin(m,b)})<sup>${n-1}</sup> · ${zm(m)}<br>f′(${zm(x0)}) = ${n}·${zm(m)}·(${zm(in0)})<sup>${n-1}</sup> = ${zm(res)}`}
+    else if(art==="exp"){const a=pick([2,3,4,5,-2]),k=pick([2,3,-1,-2,0.5,-0.5]);x0=0;res=a*k;
+     f=`${zm(a)}·${ePow(k)}`;weg=`f′(x) = ${zm(a)}·${zm(k)}·${ePow(k)} ⇒ f′(0) = ${zm(a)}·${zm(k)}·1 = ${zm(res)}`}
+    else{const a=pick([2,3,4,5]),k=pick([2,3,-1,0.5]);x0=0;res=a*k;
+     f=`${a}·sin(${k===-1?"−x":zm(k)+"x"})`;weg=`f′(x) = ${a}·${zm(k)}·cos(${zm(k)}x) ⇒ f′(0) = ${a}·${zm(k)}·1 = ${zm(res)}`}
+    return {frage:`f(x) = <b data-f="x">${f}</b>. Berechne f′(<b data-x0>${zm(x0)}</b>).`,felder:[{l:"f′("+zm(x0)+")",a:res,d:2}],weg}}},
+  {id:"kettenform",thema:"regel",titel:"Kettenregel mit e-Funktion",
+   tipps:["Innen steht der Exponent, außen eˣ.","Die e-Potenz bleibt beim Ableiten genau so stehen.","Davor kommt die Ableitung des Exponenten."],
+   erzeuge(){const a=pick([1,2,3,-1,-2,0.5]),b=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);
+    const ex=polyStr([a,b,0]).replace(/<sup>2<\/sup>/,"²");
+    return {frage:`f(x) = <b data-f="x">e<sup>${ex}</sup></b>. Schreibe f′(x) in der Form (p·x + q) · e<sup>${ex}</sup> und gib p und q an.`,
+     felder:[{l:"p (Zahl vor x)",a:2*a,d:2},{l:"q (Zahl ohne x)",a:b,d:2}],
+     weg:`innere Ableitung: (${ex})′ = ${lin(2*a,b)}<br>f′(x) = (${lin(2*a,b)}) · e<sup>${ex}</sup>`}}},
+  {id:"produkt",thema:"regel",titel:"Produktregel mit e-Funktion",
+   tipps:["u = der lineare Teil, v = die e-Funktion.","v′: (e^(kx))′ = k · e^(kx) (Kettenregel).","f′ = u′·v + u·v′ und dann die e-Potenz ausklammern."],
+   erzeuge(){const a=pick([1,2,3,-1,-2]),b=pick([-4,-3,-2,-1,1,2,3,4]),k=pick([1,-1,2,-2,0.5,-0.5]);
+    return {frage:`f(x) = <b data-f="x">(${lin(a,b)})·${ePow(k)}</b>. Schreibe f′(x) in der Form (p·x + q) · <span data-g>${ePow(k)}</span> und gib p und q an.`,
+     felder:[{l:"p (Zahl vor x)",a:k*a,d:2},{l:"q (Zahl ohne x)",a:a+k*b,d:2}],
+     weg:`u = ${lin(a,b)}, u′ = ${zm(a)} · v = ${ePow(k)}, v′ = ${zm(k)}·${ePow(k)}<br>f′(x) = ${zm(a)}·${ePow(k)} + (${lin(a,b)})·${zm(k)}·${ePow(k)} = (${lin(k*a,a+k*b)})·${ePow(k)}`}}},
+  {id:"sach",thema:"anw",titel:"Sachaufgabe: Änderungsrate mit e-Funktion",
+   tipps:["Funktionswert: t₀ einsetzen, auf ganze Zahlen runden.","Maximum: f′(t) = 0 – die e-Potenz ist nie 0, also nur die Klammer null setzen. Den Maximalwert mit f berechnen.","Stärkste Abnahme: f″(t) = 0 lösen (Klammer null setzen)."],
+   erzeuge(){const kx=pick([{w:"Käufer einer App",t:"Monaten",e:"Käufer pro Monat"},{w:"Besucher eines Freizeitparks",t:"Stunden nach Öffnung",e:"Besucher pro Stunde"},{w:"Downloads eines Spiels",t:"Wochen",e:"Downloads pro Woche"}]);
+    const k=pick([0.5,0.25,0.2,1,0.1]),A=rnd(2,18)*500,t0=rnd(1,Math.round(4/k));
+    const f=t=>A*t*Math.exp(-k*t);
+    const fs=`${zf(A)}t·${ePow(-k,"t")}`;
+    return {frage:`Die ${kx.w} werden durch f(t) = <b data-f="t">${fs}</b> beschrieben (t in ${kx.t}, f(t) in ${kx.e}). Es gilt f′(t) = (${zf(A)} − ${zf(A*k)}t)·${ePow(-k,"t")} und f″(t) = (${zm(-2*A*k)} + ${zf(A*k*k)}t)·${ePow(-k,"t")}. Ganze Zahlen runden, Zeitpunkte auf eine Nachkommastelle.`,
+     felder:[{l:"f("+t0+")",a:f(t0),d:0,tol:1},{l:"Zeitpunkt der maximalen Rate",a:1/k,d:1,tol:0.05},{l:"maximale Rate",a:A/(k*Math.E),d:0,tol:1},{l:"Zeitpunkt der stärksten Abnahme",a:2/k,d:1,tol:0.05}],
+     weg:`f(${t0}) = ${zf(A)}·${t0}·e<sup>${zm(-k*t0)}</sup> ≈ ${zf(Math.round(f(t0)))}<br>f′(t) = 0 ⇔ ${zf(A)} − ${zf(A*k)}t = 0 ⇔ t = ${zf(1/k)}; f(${zf(1/k)}) = ${zf(A/k)}·e<sup>−1</sup> ≈ ${zf(Math.round(A/(k*Math.E)))}<br>f″(t) = 0 ⇔ ${zm(-2*A*k)} + ${zf(A*k*k)}t = 0 ⇔ t = ${zf(2/k)}`}}}],
+
+ karten:[
+  {thema:"grund",vorne:"Potenzregel",hinten:"(xⁿ)′ = n · xⁿ⁻¹ – gilt für alle Exponenten, auch negative und Kommazahlen."},
+  {thema:"grund",vorne:"Faktorregel",hinten:"(a · f(x))′ = a · f′(x) – der Faktor bleibt stehen."},
+  {thema:"grund",vorne:"Summenregel",hinten:"(f + g)′ = f′ + g′ – jeden Summanden einzeln ableiten."},
+  {thema:"grund",vorne:"Ableitung einer Konstanten",hinten:"0 – Konstanten fallen weg."},
+  {thema:"grund",vorne:"(sin x)′",hinten:"cos x"},
+  {thema:"grund",vorne:"(cos x)′",hinten:"−sin x"},
+  {thema:"grund",vorne:"(eˣ)′",hinten:"eˣ"},
+  {thema:"grund",vorne:"√x als Potenz",hinten:"x^0,5 – Ableitung 0,5 · x^(−0,5)"},
+  {thema:"grund",vorne:"1/x und 1/x² als Potenz",hinten:"x⁻¹ und x⁻²"},
+  {thema:"grund",vorne:"(x⁻¹)′",hinten:"−x⁻² (−1 − 1 = −2)"},
+  {thema:"grund",vorne:"Ableitungskreis",hinten:"sin → cos → −sin → −cos → sin"},
+  {thema:"verk",vorne:"Verkettung u(v(x))",hinten:"v ist die innere Funktion (zuerst ausrechnen), u die äußere."},
+  {thema:"verk",vorne:"v(u(x)) bilden",hinten:"In v jedes x durch u(x) ersetzen."},
+  {thema:"verk",vorne:"Ist u(v(x)) = v(u(x))?",hinten:"Meist nicht. Gegenbeispiel u = x², v = eˣ: e^(2x) ≠ e^(x²)."},
+  {thema:"verk",vorne:"Wem gehört der Faktor in 0,5(sin x)⁻³?",hinten:"Der äußeren Funktion: u(x) = 0,5x⁻³, v(x) = sin x."},
+  {thema:"verk",vorne:"u(v(w(x)))",hinten:"Von innen lesen: w zuerst, dann v, dann u."},
+  {thema:"regel",vorne:"Kettenregel",hinten:"f(x) = u(v(x)) ⇒ f′(x) = u′(v(x)) · v′(x): äußere Ableitung mal innere Ableitung."},
+  {thema:"regel",vorne:"Produktregel",hinten:"f = u · v ⇒ f′ = u′ · v + u · v′"},
+  {thema:"regel",vorne:"(e^(kx))′",hinten:"k · e^(kx)"},
+  {thema:"regel",vorne:"(sin(kx))′",hinten:"k · cos(kx)"},
+  {thema:"regel",vorne:"Wann Produktregel?",hinten:"Wenn zwei Teile mit x multipliziert werden – nicht bei Zahl · Funktion."},
+  {thema:"regel",vorne:"g′(4) vs. g′(x) = 4",hinten:"g′(4) = Steigung an der Stelle 4. g′(x) = 4: Stellen suchen, an denen die Steigung 4 ist."},
+  {thema:"regel",vorne:"((x + 2) · eˣ)′",hinten:"(x + 3) · eˣ"},
+  {thema:"anw",vorne:"Satz vom Nullprodukt",hinten:"Ein Produkt ist 0, wenn ein Faktor 0 ist. e-Potenzen sind nie 0."},
+  {thema:"anw",vorne:"Maximum der Rate",hinten:"f′(t) = 0 (notwendig) und f″(t₀) < 0 (hinreichend)."},
+  {thema:"anw",vorne:"Stärkste Abnahme der Rate",hinten:"f″(t) = 0 und f‴(t₀) ≠ 0 (f‴ > 0: Minimum von f′)."},
+  {thema:"anw",vorne:"Einheit von f(t₀)",hinten:"Die Einheit von f, z. B. Käufer pro Monat – nicht „Käufer insgesamt“."},
+  {thema:"anw",vorne:"f(t) > Wert näherungsweise",hinten:"Wertetabelle mit WTR, Grenzen eingrenzen, mit kleinerer Schrittweite verfeinern."},
+  {thema:"anw",vorne:"Skizze – was gehört rein?",hinten:"Achsen mit Einheit, Wertetabelle, Hochpunkt, Wendepunkt, glatte Kurve."},
+  {thema:"anw",vorne:"Probeklausur 4: Hoch- und Wendepunkt",hinten:"H(2 | ≈ 4415), W(4 | ≈ 3248)"}],
+
+ klausur:{
+  minuten:90,
+  mindestAufgaben:5,
+  notenschluessel:[[92,"1 · sehr gut"],[81,"2 · gut"],[67,"3 · befriedigend"],[50,"4 · ausreichend"],[30,"5 · mangelhaft"],[0,"6 · ungenügend"]],
+  hinweis:"Zahlen-, Ankreuz- und Zuordnungsaufgaben bewertet das Tool selbst. Ableitungen und Begründungen schreibst du auf Papier und vergibst die Punkte nach der Musterlösung selbst. Bearbeitungszeit 90 Minuten und Notenschlüssel sind angenommen (IHK-Schlüssel) – die Lehrkraft kann anders bewerten.",
+  bausteine:[
+   {thema:"grund",titel:"Ableitungen bestimmen",einleitung:"Schreibe die Ableitungen auf Papier.",teile:[{typ:"text",id:"x1"},{typ:"text",id:"x2"},{typ:"text",id:"x3"}]},
+   {thema:"grund",titel:"Potenzregel und Stelle",teile:[{typ:"rechnen",id:"potenz",punkte:[1,1]},{typ:"rechnen",id:"stelle",punkte:[1,1]},{typ:"rechnen",id:"trig",punkte:[1,1]}]},
+   {thema:"grund",titel:"Ableitungen prüfen",teile:[{typ:"zuordnung",set:"wfg",anzahl:4,punkte:1},{typ:"mc",ids:["m1","m2","m3","m6"],anzahl:1,punkte:2}]},
+   {thema:"verk",titel:"Funktionen u und v angeben",einleitung:"Die Funktionen sind Verkettungen der Form f(x) = u(v(x)).",teile:[{typ:"text",id:"x4"},{typ:"text",id:"x5"},{typ:"text",id:"x6"}]},
+   {thema:"verk",titel:"Verkettung: entscheiden und begründen",teile:[{typ:"text",id:"x7"},{typ:"text",id:"x8"},{typ:"rechnen",id:"verkwert",punkte:[1,1]}]},
+   {thema:"verk",titel:"Verkettung erkennen",teile:[{typ:"zuordnung",set:"wfv",anzahl:5,punkte:1},{typ:"mc",ids:["m7","m8","m9","m10"],anzahl:2,punkte:2}]},
+   {thema:"regel",titel:"Welche Ableitungsregel?",einleitung:"Entscheide die Regel und bestimme die 1. Ableitung.",teile:[{typ:"text",id:"x9"},{typ:"text",id:"x10"},{typ:"text",id:"x11"}]},
+   {thema:"regel",titel:"Ketten- und Produktregel rechnen",teile:[{typ:"zuordnung",set:"regelwahl",anzahl:4,punkte:1},{typ:"rechnen",id:"produkt",punkte:[1,1]},{typ:"rechnen",id:"kettenform",punkte:[1,1]}]},
+   {thema:"regel",titel:"Regeln anwenden",teile:[{typ:"mc",ids:["m13","m14","m15","m16"],anzahl:2,punkte:2},{typ:"rechnen",id:"kette",punkte:2},{typ:"text",id:"x12"}]},
+   {thema:"anw",titel:"Sachaufgabe Sportverein",einleitung:"f(t) = 300t · e<sup>−0,25t</sup> beschreibt die neuen Mitglieder pro Woche (t in Wochen).",teile:[{typ:"text",id:"x15"},{typ:"text",id:"x16"},{typ:"text",id:"x13"},{typ:"text",id:"x14"}]},
+   {thema:"anw",titel:"Sachaufgabe mit eigenen Zahlen",teile:[{typ:"rechnen",id:"sach",punkte:[2,3,2,3]},{typ:"zuordnung",set:"wfa",anzahl:4,punkte:1}]}],
+  original:{titel:"Original-Probeklausur (12BG, 50 BE)",text:"Alle 5 Aufgaben mit den Zahlen der Probeklausur. Ableitungen und Begründungen auf Papier, Zahlen im Tool. Danach unten die Lösungen vergleichen.",punkte:50,
+   aufgaben:[
+    {thema:"grund",titel:"Aufgabe 1 · 1. und 2. Ableitung (6 BE)",einleitung:"Bestimmen Sie die 1. und 2. Ableitung der folgenden Funktionen.",teile:[{typ:"text",id:"o1a"},{typ:"text",id:"o1b"},{typ:"text",id:"o1c"}]},
+    {thema:"verk",titel:"Aufgabe 2 · Verkettungen (9 BE)",einleitung:"Die Funktionen f sind Verkettungen der Form f(x) = u(v(x)). Geben Sie u und v an und bestimmen Sie g(x) = v(u(x)).",teile:[{typ:"text",id:"o2a"},{typ:"text",id:"o2b"},{typ:"text",id:"o2d"}]},
+    {thema:"regel",titel:"Aufgabe 3 · Ableitungsregeln (9 BE)",einleitung:"Entscheiden Sie, welche Ableitungsregel angewandt werden muss, und bestimmen Sie die 1. Ableitung.",teile:[{typ:"text",id:"o3a"},{typ:"text",id:"o3b"},{typ:"text",id:"o3c"}]},
+    {thema:"anw",titel:"Aufgabe 4 · Smartphone-App (20 BE)",einleitung:"Die Anzahl der Käufer einer neu eingeführten Smartphone-App soll modelliert werden. Die lokale Änderungsrate wird beschrieben durch f(t) = 6000t · e<sup>−0,5t</sup>, t ≥ 0 (t in Monaten nach Einführung, f(t) in Käufern pro Monat). Gegeben: f′(t) = (6000 − 3000t) · e<sup>−0,5t</sup> und f″(t) = (−6000 + 1500t) · e<sup>−0,5t</sup>.",
+     loesung:"f(0) = 0 · f(12) ≈ 178 · Maximum bei t = 2 (f(2) ≈ 4415) · stärkste Abnahme bei t = 4 (f‴(4) ≈ 203 ≠ 0).",
+     teile:[{typ:"zahl",label:"a) f(0) =",antwort:0,punkte:1,einheit:"Käufer/Monat",toleranz:0.5},{typ:"zahl",label:"a) f(12) ≈ (ganze Zahl)",antwort:178.47,punkte:1,einheit:"Käufer/Monat",toleranz:1},{typ:"text",id:"o4a"},{typ:"text",id:"o4b"},
+      {typ:"zahl",label:"c) Zeitpunkt der maximalen Änderungsrate t =",antwort:2,punkte:2,einheit:"Monate",toleranz:0.05},{typ:"text",id:"o4c"},
+      {typ:"zahl",label:"d) Zeitpunkt der stärksten Abnahme t =",antwort:4,punkte:3,einheit:"Monate",toleranz:0.05},{typ:"text",id:"o4d"},{typ:"text",id:"o4e"}]},
+    {thema:"verk",titel:"Aufgabe 5 · Wahr oder falsch? (6 BE)",einleitung:"u ist eine ganzrationale Funktion, v eine e-Funktion und w eine trigonometrische Funktion. Entscheiden und begründen Sie (je 1 BE Entscheidung, 1 BE Begründung – Aufteilung geschätzt).",
+     teile:[{typ:"auswahl",frage:"a) Die Funktionen, welche durch die Verkettungen u(v(x)) und v(u(x)) entstehen, sind identisch.",antworten:["wahr","falsch"],richtig:1,punkte:1},{typ:"text",id:"o5a"},
+      {typ:"auswahl",frage:"b) f(x) = (e<sup>sin(x)</sup>)<sup>2</sup> + e<sup>sin(x)</sup> + 1 könnte ein Beispiel für die Verkettung u(v(w(x))) sein.",antworten:["wahr","falsch"],richtig:0,punkte:1},{typ:"text",id:"o5b"},
+      {typ:"auswahl",frage:"c) Wenn g(x) = v(x) · w(x), dann berechnet man mit g′(x) = 4 die Steigung der Funktion g an der Stelle 4.",antworten:["wahr","falsch"],richtig:1,punkte:1},{typ:"text",id:"o5c"}]}]}
+ },
+ anhangHtml:`<h3>Original-Probeklausur mit Lösungen zum Nachlesen</h3>
+<p class="note">Selbst erstellte und nachgerechnete Lösungen, nicht die Musterlösung der Lehrkraft. Die BE-Aufteilung innerhalb einer Teilaufgabe ist geschätzt.</p>
+<details class="sol"><summary>Aufgabe 1 · 1. und 2. Ableitung (6 BE)</summary>
+<p>a) f(x) = −2x<sup>4</sup> + 3,5x<sup>2</sup> + 4 → f′(x) = −8x<sup>3</sup> + 7x → f″(x) = −24x<sup>2</sup> + 7</p>
+<p>b) g(x) = 2x<sup>−1</sup> + cos(x) → g′(x) = −2x<sup>−2</sup> − sin(x) → g″(x) = 4x<sup>−3</sup> − cos(x)</p>
+<p>c) h(x) = x<sup>3,5</sup> − 0,5e<sup>x</sup> → h′(x) = 3,5x<sup>2,5</sup> − 0,5e<sup>x</sup> → h″(x) = 8,75x<sup>1,5</sup> − 0,5e<sup>x</sup></p></details>
+<details class="sol"><summary>Aufgabe 2 · Verkettungen (9 BE)</summary>
+<div class="tbl"><table><tr><th>Funktion</th><th>u</th><th>v</th><th>v(u(x))</th></tr>
+<tr><td>a) 0,5(sin x)<sup>−3</sup></td><td>0,5x<sup>−3</sup></td><td>sin(x)</td><td>sin(0,5x<sup>−3</sup>)</td></tr>
+<tr><td>b) 2√(e<sup>x</sup>)</td><td>2√x</td><td>e<sup>x</sup></td><td>e<sup>2√x</sup></td></tr>
+<tr><td>d) −cos(x<sup>−2</sup>)</td><td>−cos(x)</td><td>x<sup>−2</sup></td><td>(−cos(x))<sup>−2</sup></td></tr></table></div>
+<p class="note">Die handschriftlichen Einträge auf dem Foto der Probeklausur stimmen damit überein.</p></details>
+<details class="sol"><summary>Aufgabe 3 · Ableitungsregeln (9 BE)</summary>
+<p>a) <b>Kettenregel</b>: g′(x) = (3x<sup>2</sup> − 1) · e<sup>x³−x</sup></p>
+<p>b) <b>Kettenregel</b>: h′(x) = −0,5 · cos(−0,5x)</p>
+<p>c) <b>Produktregel</b>: i′(x) = e<sup>x</sup> + (x + 2)e<sup>x</sup> = (x + 3) · e<sup>x</sup></p></details>
+<details class="sol"><summary>Aufgabe 4 · Smartphone-App (20 BE)</summary>
+<p><b>a)</b> f(0) = 0: Bei Einführung gibt es noch keine Käufer pro Monat. f(12) = 72000 · e<sup>−6</sup> ≈ 178: Nach einem Jahr kaufen nur noch etwa 178 Personen pro Monat die App.</p>
+<p><b>b)</b> Ansatz f(t) > 4000. Wertetabelle im WTR: f(1) ≈ 3639, f(2) ≈ 4415, f(3) ≈ 4016, f(4) ≈ 3248 → Grenzen zwischen 1 und 2 sowie zwischen 3 und 4; verfeinern ergibt etwa 1,2 ≤ t ≤ 3,0. In diesem Zeitraum (etwa vom 2. bis zum 3. Monat) liegt die Rate über 4000 Käufern pro Monat. (Genauer: t ≈ 1,24 bis t ≈ 3,02.)</p>
+<p><b>c)</b> Notwendig: f′(t) = 0 ⇔ (6000 − 3000t) · e<sup>−0,5t</sup> = 0. Da e<sup>−0,5t</sup> &gt; 0: 6000 − 3000t = 0 ⇔ t = 2.<br>Hinreichend: f″(2) = (−6000 + 3000) · e<sup>−1</sup> ≈ −1104 &lt; 0 ⇒ Maximum.<br>f(2) = 12000 · e<sup>−1</sup> ≈ 4415. Zwei Monate nach Einführung ist die Änderungsrate mit etwa 4415 Käufern pro Monat maximal.</p>
+<p><b>d)</b> Stärkste Abnahme = Minimum von f′ ⇒ f″(t) = 0 ⇔ −6000 + 1500t = 0 ⇔ t = 4.<br>f‴(t) mit Produktregel: f‴(t) = 1500e<sup>−0,5t</sup> − 0,5(−6000 + 1500t)e<sup>−0,5t</sup> = (4500 − 750t) · e<sup>−0,5t</sup>.<br>f‴(4) = 1500 · e<sup>−2</sup> ≈ 203 ≠ 0 ✓. Vier Monate nach Einführung nimmt die Änderungsrate am stärksten ab (f′(4) ≈ −812 Käufer pro Monat je Monat).</p>
+<p><b>e)</b> Wertetabelle und Skizze:</p>
+<div class="tbl"><table><tr><th>t</th><td class="n">0</td><td class="n">1</td><td class="n">2</td><td class="n">3</td><td class="n">4</td><td class="n">5</td><td class="n">6</td><td class="n">8</td><td class="n">10</td><td class="n">12</td></tr><tr><th>f(t)</th><td class="n">0</td><td class="n">3639</td><td class="n">4415</td><td class="n">4016</td><td class="n">3248</td><td class="n">2462</td><td class="n">1792</td><td class="n">879</td><td class="n">404</td><td class="n">178</td></tr></table></div>
+${GRAPH_APP}
+<p class="note">Rote Linie: 4000 Käufer pro Monat (Aufgabe b); der rote Balken auf der t-Achse zeigt den Zeitraum.</p></details>
+<details class="sol"><summary>Aufgabe 5 · Wahr oder falsch? (6 BE)</summary>
+<p><b>a) Falsch.</b> Gegenbeispiel u(x) = x<sup>2</sup>, v(x) = e<sup>x</sup>: u(v(x)) = e<sup>2x</sup>, v(u(x)) = e<sup>x²</sup>; für x = 1 ist e<sup>2</sup> ≈ 7,39 ≠ e ≈ 2,72.</p>
+<p><b>b) Wahr.</b> w(x) = sin(x), v(x) = e<sup>x</sup>, u(x) = x<sup>2</sup> + x + 1 ⇒ u(v(w(x))) = (e<sup>sin x</sup>)<sup>2</sup> + e<sup>sin x</sup> + 1.</p>
+<p><b>c) Falsch.</b> Die Steigung an der Stelle 4 ist g′(4) (g′ mit der Produktregel: g′ = v′w + vw′). Mit g′(x) = 4 bestimmt man die Stellen, an denen g die Steigung 4 hat.</p></details>`
+};
+/* Musterlösungen in einen Block packen: Der Selbstbewertungs-Kasten ist ein Raster, sonst landet jede Hochzahl in einer eigenen Zeile */
+KURS.texte.forEach(t=>{t.muster="<div>"+t.muster+"</div>"});
+/* ===== ENDE INHALT ===== */
+
+/* ===== PROGRAMM – ab hier nichts ändern ===== */
+const NS="lp_"+KURS.id+"_";
+const store={get(k,d){try{const v=localStorage.getItem(NS+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(NS+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function parseNum(s){s=String(s).trim().replace(/\s|€|%/g,"").replace("−","-");if(!s)return NaN;
+  if(s.includes(",")){s=s.replace(/\./g,"").replace(",",".")}else if(/^-?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,"")}return parseFloat(s)}
+const TH={};KURS.themen.forEach(t=>TH[t.id]=t);
+const thName=id=>(TH[id]||{name:id}).name;
+
+/* Kopf, Themenfarben, Startseite */
+(function(){document.title=KURS.titel;$("#kMark").textContent=KURS.kurz||"";$("#kTitel").textContent=KURS.titel;$("#kSub").textContent=KURS.untertitel||"";
+ let css=":root{"+KURS.themen.map(t=>`--t-${t.id}:${t.farbe};`).join("")+"}";
+ const dk=KURS.themen.map(t=>`--t-${t.id}:${t.farbeDunkel||t.farbe};`).join("");
+ css+=`@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){${dk}}}:root[data-theme="dark"]{${dk}}`;
+ css+=KURS.themen.map(t=>`.tc-${t.id}{--tc:var(--t-${t.id})}`).join("");$("#themenfarben").textContent=css;
+ $("#kInfo").textContent=KURS.klausurInfo||"";$("#kEinleitung").textContent=KURS.einleitung||"";
+ $("#kKacheln").innerHTML=(KURS.kacheln||[]).map(k=>`<div class="fact"><b>${k[0]}</b><small>${k[1]}</small></div>`).join("");
+ if(KURS.lernplan&&KURS.lernplan.length)$("#kPlan").innerHTML=KURS.lernplan.map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span></div>`).join("");else $("#pPlan").hidden=true;
+ if(KURS.tippsHtml)$("#kTipps").innerHTML=KURS.tippsHtml;else $("#pTipps").hidden=true;
+ $("#kLernenLead").textContent=KURS.lernenLead||"";
+ const el=$("#cd");if(KURS.klausurDatum){const h=new Date(),t0=Date.UTC(h.getFullYear(),h.getMonth(),h.getDate()),p=KURS.klausurDatum.split("-").map(Number),d=Math.round((Date.UTC(p[0],p[1]-1,p[2])-t0)/864e5);
+  if(d>1)el.innerHTML=`Noch <span class="big">${d}</span> Tage bis zur Klausur`;else if(d===1)el.textContent="Morgen ist die Klausur";else if(d===0)el.textContent="Heute ist Klausur – viel Erfolg!";else el.textContent="Die Klausur ist geschrieben"}else el.textContent=KURS.titel})();
+
+/* Reiter */
+const views=["start","lernen","ueben","karten","klausur"];
+function show(v,openId){if(!views.includes(v))v="start";
+  views.forEach(x=>{$("#v-"+x).hidden=x!==v;$("#t-"+x).setAttribute("aria-selected",x===v?"true":"false")});
+  try{history.replaceState(null,"","#"+v)}catch(e){}
+  if(openId){const d=document.getElementById(openId);if(d){d.open=true;setTimeout(()=>d.scrollIntoView({behavior:"smooth",block:"start"}),50)}}else window.scrollTo(0,0);
+  if(v==="start"){renderWeak();renderProgress()}store.set("view",v)}
+$$("nav.tabs button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.v)));
+document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a){e.preventDefault();show(a.dataset.go,a.dataset.open)}});
+
+/* Schwachstellen und Fortschritt */
+let weak=store.get("weak",{});
+function logRes(id,label,area,ok){const w=weak[id]||(weak[id]={l:label,a:area,f:0,r:0});w.l=label;w.a=area;if(ok)w.r++;else w.f++;store.set("weak",weak)}
+const kapId=th=>{const i=KURS.kapitel.findIndex(k=>k.thema===th);return i<0?"":"k"+(i+1)};
+function renderWeak(){const box=$("#weakList");const list=Object.values(weak).map(w=>({...w,s:w.f*2-w.r})).filter(w=>w.f>0&&w.s>0).sort((a,b)=>b.s-a.s||b.f-a.f).slice(0,12);
+  if(!list.length){box.innerHTML='<p class="note">Noch keine offenen Schwachstellen.</p>';return}
+  box.innerHTML=list.map(w=>`<div class="wk"><span class="chip no">${w.f}× falsch</span><span class="lab"><b>${esc(w.l)}</b><small><span class="tag tc-${w.a}">${esc(thName(w.a))}</span>${w.r}× richtig</small></span>${kapId(w.a)?`<a href="#lernen" data-go="lernen" data-open="${kapId(w.a)}">nachlesen</a>`:"<span></span>"}</div>`).join("")}
+function renderProgress(){let R=0,F=0;$("#progress").innerHTML=KURS.themen.map(t=>{let r=0,f=0;Object.values(weak).forEach(w=>{if(w.a===t.id){r+=w.r;f+=w.f}});R+=r;F+=f;const n=r+f,p=n?Math.round(r*100/n):0;
+  return `<div class="prog tc-${t.id}"><span><span class="tag">${esc(t.name)}</span></span><div class="pb" aria-hidden="true"><i style="width:${p}%"></i></div><small>${n?p+" % · "+r+"/"+n:"noch nicht geübt"}</small></div>`}).join("");
+  $("#progTotal").textContent=R+F?`gesamt ${Math.round(R*100/(R+F))} % richtig`:""}
+$("#wkReset").addEventListener("click",()=>{weak={};store.set("weak",weak);renderWeak();renderProgress()});
+
+/* Checkliste */
+const ckState=store.get("ck",{});
+if(KURS.checkliste&&KURS.checkliste.length){KURS.checkliste.forEach(([nr,t])=>{const l=document.createElement("label");l.className="check";l.innerHTML=`<input type="checkbox"><span>… ${t}</span><span class="nr">${nr}</span>`;
+  const i=l.querySelector("input");i.checked=!!ckState[nr];i.addEventListener("change",()=>{ckState[nr]=i.checked;store.set("ck",ckState);ckUpd()});$("#checklist").appendChild(l)});
+  $("#kCheckHinweis").textContent=KURS.checklisteHinweis||"";$("#kCheckAus").textContent=KURS.checklisteAusgelassen||""}else{$("#pCheck").hidden=true;$("#ckRing").hidden=true}
+function ckUpd(){const n=(KURS.checkliste||[]).filter(c=>ckState[c[0]]).length,tot=(KURS.checkliste||[]).length||1,p=Math.round(n*100/tot);$("#ckBar").style.width=p+"%";$("#ckCount").textContent=n+" von "+tot;$("#ckRing").style.setProperty("--p",p);$("#ckRingPct").textContent=p+" %"}
+ckUpd();
+
+/* Kapitel */
+$("#kapitel").innerHTML=KURS.kapitel.map((k,i)=>`<details class="chap tc-${k.thema}" id="k${i+1}"${i===0?" open":""}><summary><span class="k">${i+1}</span><h3>${k.titel}</h3><span class="s">${k.checkliste?"Checkliste "+k.checkliste:""}</span></summary><div class="body">${k.html}</div></details>`).join("");
+
+/* Auswahlfragen */
+function choiceItem(box,it,options,area,prefix,done){
+  box.innerHTML=`<div class="q"></div><div class="choices"></div><div class="fb" aria-live="polite"></div>`;$(".q",box).textContent=it.t;const ch=$(".choices",box),fb=$(".fb",box);let answered=false;
+  options.forEach(o=>{const b=document.createElement("button");b.type="button";b.textContent=o.l;
+    b.addEventListener("click",()=>{if(answered)return;answered=true;const ok=o.k===it.a;$$("button",ch).forEach((x,j)=>{if(options[j].k===it.a)x.classList.add("right")});if(!ok)b.classList.add("wrong");
+      fb.className="fb "+(ok?"ok":"no");fb.textContent=(ok?"Richtig. ":"Nicht ganz. ")+(it.e||"");logRes(prefix+it.t,it.t,area,ok);done&&done(ok)});ch.appendChild(b)})}
+(KURS.zuordnungen||[]).forEach(z=>{const root=document.createElement("div");root.className="panel trainer tc-"+z.thema;
+  root.innerHTML=`<div class="row" style="justify-content:space-between"><h3>${z.titel}</h3><span class="score"></span></div>${z.hinweis?`<p class="note">${z.hinweis}</p>`:""}<div class="stack" data-box></div><div class="row"><button class="btn" data-next>Weiter</button><button class="btn ghost" data-reset>Von vorn</button></div>`;
+  $("#quizze").appendChild(root);let order=shuffle(z.items),i=0,right=0,done=0,answered=false;const box=$("[data-box]",root),sc=$(".score",root);
+  const upd=()=>sc.textContent=`${right} / ${done} richtig · ${Math.min(i+1,order.length)} von ${order.length}`;
+  function render(){answered=false;if(i>=order.length){box.innerHTML=`<div class="q">Fertig! ${right} von ${done} richtig.</div>`;upd();return}choiceItem(box,order[i],z.optionen,z.thema,z.id+":",ok=>{answered=true;done++;if(ok)right++;upd()});upd()}
+  $("[data-next]",root).addEventListener("click",()=>{if(!answered&&i<order.length){const fb=$(".fb",box);fb.className="fb no";fb.textContent="Erst eine Antwort wählen.";return}i++;render()});
+  $("[data-reset]",root).addEventListener("click",()=>{order=shuffle(z.items);i=0;right=0;done=0;render()});render()});
+
+/* Rechenaufgaben mit gestuften Tipps */
+const RG={};(KURS.rechnen||[]).forEach(r=>RG[r.id]=r);
+function hintButton(btn,list,hints,last){let n=0;const lab=()=>{btn.textContent=n<hints.length?`Tipp ${n+1} von ${hints.length}`:"Lösungsweg zeigen"};list.innerHTML="";lab();
+  btn.onclick=()=>{if(n<hints.length){const li=document.createElement("li");li.textContent=hints[n++];list.appendChild(li);lab()}else if(last)last()}}
+let seq=0;
+function buildCalc(box,id,opts={}){const r=RG[id],g=r.erzeuge(),pre="c"+(++seq)+"_";let first=true;
+  box.innerHTML=`<h3>${r.titel}</h3><p>${g.frage}</p><div class="fields"></div><div class="row"><button class="btn" data-c>Prüfen</button>${r.tipps&&r.tipps.length?'<button class="btn ghost" data-h>Tipp</button>':""}${opts.next?'<button class="btn ghost" data-w>Weiter</button>':'<button class="btn ghost" data-n>Neue Zahlen</button>'}</div><ol class="hints"></ol><div class="fb" aria-live="polite"></div><details class="sol"><summary>Rechenweg</summary><p>${g.weg||""}</p></details>`;
+  if(r.tipps&&r.tipps.length)hintButton($("[data-h]",box),$("ol.hints",box),r.tipps,()=>{const d=$("details.sol",box);d.open=true});
+  g.felder.forEach((f,i)=>{const d=document.createElement("div");d.className="field";d.innerHTML=`<label for="${pre+i}">${f.l}</label><input class="num" id="${pre+i}" inputmode="decimal" autocomplete="off"><span class="unit">${f.u||""}</span>`;$(".fields",box).appendChild(d)});
+  $("[data-c]",box).addEventListener("click",()=>{let ok=0;g.felder.forEach((f,i)=>{const inp=document.getElementById(pre+i),v=parseNum(inp.value),t=f.tol!=null?f.tol:(f.d>0?0.011:0.5),good=!isNaN(v)&&Math.abs(v-f.a)<=t;inp.classList.toggle("ok",good);inp.classList.toggle("no",!good);if(good)ok++});
+    const all=ok===g.felder.length,fb=$(".fb",box);fb.className="fb "+(all?"ok":"no");fb.textContent=all?"Alles richtig.":`${ok} von ${g.felder.length} richtig.`;if(first){first=false;logRes("calc:"+id,"Rechenaufgabe: "+r.titel,r.thema,all);opts.onFirst&&opts.onFirst(all)}});
+  if(opts.next)$("[data-w]",box).addEventListener("click",opts.next);else $("[data-n]",box).addEventListener("click",()=>buildCalc(box,id,opts))}
+if((KURS.rechnen||[]).length)KURS.rechnen.forEach(r=>{const p=document.createElement("div");p.className="panel trainer tc-"+r.thema;$("#calc").appendChild(p);buildCalc(p,r.id)});else $("#calcHead").hidden=true;
+
+/* Gemischtes Training */
+let mix=null;
+function mixStart(){const pool=[];(KURS.zuordnungen||[]).forEach(z=>z.items.forEach(it=>pool.push({type:"c",it,o:z.optionen,a:z.thema,p:z.id+":"})));
+  const mcs=(KURS.mc||[]).map(m=>{const idx=shuffle(m.antworten.map((_,i)=>i));return {type:"c",it:{t:m.frage,a:"0",e:m.erklaerung||("Richtig ist: "+m.antworten[0])},o:idx.map(i=>({k:String(i),l:m.antworten[i]})),a:m.thema,p:"mc:"}});
+  const cs=(KURS.rechnen||[]).map(r=>({type:"r",k:r.id}));const nr=Math.min(cs.length,4);
+  mix={q:shuffle([...shuffle(cs).slice(0,nr),...shuffle([...pool,...mcs]).slice(0,10-nr)]),i:0,right:0,done:0};mixRender()}
+function mixUpd(){$("#mixScore").textContent=mix?`${mix.right} / ${mix.done} richtig · Aufgabe ${Math.min(mix.i+1,mix.q.length)} von ${mix.q.length}`:""}
+function mixRender(){const box=$("#mixBox");if(mix.i>=mix.q.length){box.innerHTML=`<div class="q">Runde fertig: ${mix.right} von ${mix.q.length} richtig.</div>`;mixUpd();return}
+  const t=mix.q[mix.i],next=()=>{mix.i++;mixRender()};let counted=false;const count=ok=>{if(counted)return;counted=true;mix.done++;if(ok)mix.right++;mixUpd()};box.innerHTML="";const w=document.createElement("div");w.className="stack";box.appendChild(w);
+  if(t.type==="c"){const q=document.createElement("div");w.appendChild(q);choiceItem(q,t.it,t.o,t.a,t.p,count);const b=document.createElement("button");b.className="btn ghost";b.textContent="Weiter";b.addEventListener("click",()=>{if(counted)next()});w.appendChild(b)}
+  else buildCalc(w,t.k,{onFirst:count,next:()=>{if(counted)next()}});mixUpd()}
+$("#mixStart").addEventListener("click",mixStart);$("#mixBox").innerHTML='<p class="note">Starte eine Runde mit dem Knopf unten.</p>';
+
+/* Karteikarten (Leitner) */
+const FC=KURS.karten||[];const GAP=[0,1,2,3,4];
+const fcFresh=()=>({round:1,c:FC.map(()=>({b:1,n:1})),q:null});
+let fc=store.get("fc",null);if(!fc||!Array.isArray(fc.c)||fc.c.length!==FC.length)fc=fcFresh();
+const fcDue=()=>shuffle(FC.map((_,i)=>i).filter(i=>fc.c[i].n<=fc.round)).sort((a,b)=>fc.c[a].b-fc.c[b].b);
+if(!Array.isArray(fc.q))fc.q=fcDue();
+function fcDraw(){const el=$("#flash");el.classList.remove("flip");$("#fcBoxes").innerHTML=[1,2,3,4].map(b=>`<span class="chip${b===4?" ok":""}">Fach ${b}: ${fc.c.filter(c=>c.b===b).length}</span>`).join("");
+  const done=!fc.q.length;$("#fcKnow").hidden=done;$("#fcAgain").hidden=done;$("#fcRound").hidden=!done;
+  if(done){$("#fcCat").textContent="Runde "+fc.round;$("#fcFront").textContent=FC.length?"Runde geschafft!":"Keine Karten";$("#fcBack").textContent="Die nächste Runde am besten später oder morgen.";$("#fcCount").textContent="Runde "+fc.round+" fertig";store.set("fc",fc);return}
+  const c=FC[fc.q[0]];el.className="flash tc-"+c.thema;$("#fcCat").textContent=thName(c.thema)+" · Fach "+fc.c[fc.q[0]].b;$("#fcFront").textContent=c.vorne;$("#fcBack").textContent=c.hinten;$("#fcCount").textContent="Runde "+fc.round+" · noch "+fc.q.length+" Karten";store.set("fc",fc)}
+$("#flash").addEventListener("click",()=>$("#flash").classList.toggle("flip"));
+$("#flash").addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();$("#flash").classList.toggle("flip")}});
+$("#fcKnow").addEventListener("click",()=>{if(!fc.q.length)return;const i=fc.q.shift(),c=fc.c[i];c.b=Math.min(c.b+1,4);c.n=fc.round+GAP[c.b];logRes("fc:"+FC[i].vorne,FC[i].vorne+" (Karteikarte)",FC[i].thema,true);fcDraw()});
+$("#fcAgain").addEventListener("click",()=>{if(!fc.q.length)return;const i=fc.q.shift(),c=fc.c[i];c.b=1;c.n=fc.round+1;fc.q.push(i);logRes("fc:"+FC[i].vorne,FC[i].vorne+" (Karteikarte)",FC[i].thema,false);fcDraw()});
+$("#fcRound").addEventListener("click",()=>{let k=0;do{fc.round++;fc.q=fcDue();k++}while(!fc.q.length&&k<6);fcDraw()});
+$("#fcReset").addEventListener("click",()=>{fc=fcFresh();fc.q=fcDue();fcDraw()});
+fcDraw();
+
+/* Uhr */
+const KL=KURS.klausur||{};const MIN=KL.minuten||90;let tLeft=MIN*60,tRun=null;
+function tShow(){$("#tm").textContent=String(Math.floor(tLeft/60)).padStart(2,"0")+":"+String(tLeft%60).padStart(2,"0")}
+function tStart(){if(tRun)return;$("#tmStart").textContent="Uhr anhalten";tRun=setInterval(()=>{if(tLeft>0){tLeft--;tShow()}else{clearInterval(tRun);tRun=null;$("#tm").textContent="Zeit um";$("#tmStart").textContent="Uhr starten"}},1000)}
+function tStop(){clearInterval(tRun);tRun=null;$("#tmStart").textContent="Uhr weiterlaufen lassen"}
+function tReset(){clearInterval(tRun);tRun=null;tLeft=MIN*60;tShow();$("#tmStart").textContent="Uhr starten"}
+$("#tmStart").addEventListener("click",()=>{if(tRun)tStop();else tStart()});$("#tmReset").addEventListener("click",tReset);tShow();
+
+/* Klausur-Simulator: Bausteine in prüfbare Teile übersetzen */
+const NOTEN=KL.notenschluessel||[[92,"1"],[81,"2"],[67,"3"],[50,"4"],[30,"5"],[0,"6"]];
+const note=p=>NOTEN.find(n=>p>=n[0])[1];
+const MCI={};(KURS.mc||[]).forEach(m=>MCI[m.id]=m);const TXI={};(KURS.texte||[]).forEach(t=>TXI[t.id]=t);const ZI={};(KURS.zuordnungen||[]).forEach(z=>ZI[z.id]=z);
+function mcPart(id,pts,fest){const m=MCI[id];const idx=fest?m.antworten.map((_,i)=>i):shuffle(m.antworten.map((_,i)=>i));return {type:"mc",key:"mc:"+id,label:m.frage,opts:idx.map(i=>m.antworten[i]),ans:idx.indexOf(0),pts,area:m.thema}}
+function txtPart(id){const t=TXI[id];return {type:"text",label:t.frage,pts:t.punkte,model:t.muster,area:t.thema}}
+function teilZuParts(tl,thema){const out=[];
+ if(tl.typ==="text")out.push(txtPart(tl.id));
+ else if(tl.typ==="mc")shuffle(tl.ids).slice(0,tl.anzahl||tl.ids.length).forEach(id=>out.push(mcPart(id,tl.punkte||2,tl.fest)));
+ else if(tl.typ==="zuordnung"){const z=ZI[tl.set];const opt=tl.optionen||z.optionen;const rows=shuffle(z.items).slice(0,tl.anzahl||z.items.length).map(it=>({t:it.t,a:tl.abbildung?tl.abbildung[it.a]:it.a,key:z.id+":"+it.t}));
+  out.push({type:"cls",head:tl.kopf||"Aussage",rows,opts:opt,each:tl.punkte||1,pts:rows.length*(tl.punkte||1),area:thema})}
+ else if(tl.typ==="rechnen"){const r=RG[tl.id],g=r.erzeuge();const idx=tl.felder||g.felder.map((_,i)=>i);
+  out.push({type:"info",html:g.frage,weg:g.weg});idx.forEach(i=>{const f=g.felder[i];out.push({type:"num",key:"calc:"+tl.id+":"+f.l,label:f.l,ans:f.a,pts:Array.isArray(tl.punkte)?tl.punkte[i]:(tl.punkte||1),unit:f.u,tol:f.tol!=null?f.tol:(f.d>0?0.011:0.5),area:thema})})}
+ else if(tl.typ==="zahl")out.push({type:"num",key:"orig:"+tl.label,label:tl.label,ans:tl.antwort,pts:tl.punkte||1,unit:tl.einheit||"",tol:tl.toleranz!=null?tl.toleranz:0.5,area:thema});
+ else if(tl.typ==="tabelle")out.push({type:"cls",head:tl.kopf||"Aussage",rows:tl.zeilen.map(z=>({t:z[0],a:z[1],key:"orig:"+z[0]})),opts:tl.optionen,each:tl.punkte||1,pts:tl.zeilen.length*(tl.punkte||1),area:thema});
+ else if(tl.typ==="auswahl")out.push({type:"mc",key:"orig:"+tl.frage,label:tl.frage,opts:tl.antworten.slice(),ans:tl.richtig||0,pts:tl.punkte||2,area:thema});
+ return out}
+function baueAufgabe(b){const parts=b.teile.flatMap(tl=>teilZuParts(tl,b.thema));const intro=(b.einleitung||"")+parts.filter(p=>p.type==="info").map(p=>`<p>${p.html}</p>`).join("");
+  const weg=b.loesung||parts.filter(p=>p.type==="info").map(p=>p.weg).filter(Boolean).join("<br>");return {t:b.titel,area:b.thema,intro,sol:weg,parts:parts.filter(p=>p.type!=="info")}}
+function makeExam(){const by={};(KL.bausteine||[]).forEach(b=>(by[b.thema]=by[b.thema]||[]).push(b));
+  const tasks=KURS.themen.filter(t=>by[t.id]).map(t=>baueAufgabe(pick(by[t.id])));
+  const rest=shuffle((KL.bausteine||[]).filter(b=>!tasks.some(t=>t.t===b.titel)));const ziel=KL.mindestAufgaben||Math.min(6,(KL.bausteine||[]).length);
+  while(tasks.length<ziel&&rest.length)tasks.push(baueAufgabe(rest.shift()));
+  tasks.forEach((t,i)=>t.t=`Aufgabe ${i+1} · ${t.t}`);return {title:"Neue Übungsklausur",tasks}}
+function makeOriginal(){const o=KL.original;return {title:o.titel,tasks:o.aufgaben.map(a=>({...baueAufgabe({...a,teile:a.teile.map(tl=>tl.typ==="mc"?{...tl,fest:true}:tl)}),t:a.titel}))}}
+let exam=null;
+function exPartHtml(ti,pi,p){const id=`ex_${ti}_${pi}`;
+ if(p.type==="num")return `<div class="field"><label for="${id}">${p.label} <span class="pts">(${p.pts} P.)</span></label><input class="num" id="${id}" inputmode="decimal" autocomplete="off"><span class="unit">${p.unit||""}</span></div>`;
+ if(p.type==="mc")return `<fieldset class="mc" id="${id}"><legend>${p.label} <span class="pts">(${p.pts} P.)</span></legend>${p.opts.map((o,oi)=>`<label class="mco"><input type="radio" name="${id}" value="${oi}"><span>${oi+1}. ${o}</span></label>`).join("")}</fieldset>`;
+ if(p.type==="cls")return `<div class="tbl"><table><tr><th>${p.head}</th><th>Antwort</th></tr>${p.rows.map((r,ri)=>`<tr><td>${r.t}<div class="corr" id="${id}_${ri}c"></div></td><td><select class="sel" id="${id}_${ri}"><option value="">— wählen —</option>${p.opts.map(o=>`<option value="${o.k}">${o.l}</option>`).join("")}</select></td></tr>`).join("")}</table></div><p class="pts">je richtige Zeile ${p.each} P. · zusammen ${p.pts} P.</p>`;
+ return `<div class="stack"><label for="${id}"><b>${p.label}</b> <span class="pts">(${p.pts} P.)</span></label><textarea class="ta" id="${id}" rows="5" placeholder="Deine Antwort"></textarea><div class="selfeval" id="${id}_se" hidden></div></div>`}
+function startExam(e){exam=e;exam.done=false;exam.max=e.tasks.reduce((s,t)=>s+t.parts.reduce((a,p)=>a+p.pts,0),0);
+ $("#exam").innerHTML=`<div class="panel"><div class="row" style="justify-content:space-between"><h3>${e.title}</h3><span class="score">${exam.max} Punkte · ${MIN} Minuten</span></div><p class="note">Die Uhr läuft. Nebenrechnungen auf Papier. Zum Schluss ganz unten „Abgeben“.</p></div>`+
+  e.tasks.map((t,ti)=>`<div class="panel ex-task tc-${t.area}"><div class="head"><h3>${t.t}</h3><span class="pts">${t.parts.reduce((a,p)=>a+p.pts,0)} P.</span></div>${t.intro?`<div class="stack">${t.intro}</div>`:""}<div class="stack">${t.parts.map((p,pi)=>exPartHtml(ti,pi,p)).join("")}</div><details class="sol" id="exsol_${ti}" hidden><summary>Lösung</summary><p>${t.sol||""}</p></details></div>`).join("")+
+  `<div class="row"><button class="btn" id="exSubmit">Abgeben und auswerten</button><button class="btn ghost" id="exCancel">Abbrechen</button></div><div id="exResult"></div>`;
+ $("#exSubmit").addEventListener("click",gradeExam);$("#exCancel").addEventListener("click",()=>{exam=null;$("#exam").innerHTML="";tReset()});tReset();tStart();$("#exam").scrollIntoView({behavior:"smooth",block:"start"})}
+function gradeExam(){if(!exam||exam.done)return;exam.done=true;tStop();let auto=0;
+ exam.tasks.forEach((t,ti)=>{t.parts.forEach((p,pi)=>{const id=`ex_${ti}_${pi}`;
+  if(p.type==="num"){const inp=document.getElementById(id),v=parseNum(inp.value),ok=!isNaN(v)&&Math.abs(v-p.ans)<=p.tol;inp.classList.add(ok?"ok":"no");inp.disabled=true;if(ok)auto+=p.pts;
+   if(!ok)inp.closest(".field").insertAdjacentHTML("afterend",`<div class="corr">Richtig: ${fmt(p.ans,Math.abs(p.ans%1)>1e-9||p.unit==="%"?2:0)} ${p.unit||""}</div>`);logRes(p.key,p.label,p.area,ok)}
+  else if(p.type==="mc"){const fs=document.getElementById(id),sel=$("input:checked",fs),ok=!!sel&&+sel.value===p.ans;if(ok)auto+=p.pts;$$("label.mco",fs).forEach((l,li)=>{if(li===p.ans)l.classList.add("right");else if(sel&&+sel.value===li)l.classList.add("wrong")});$$("input",fs).forEach(i=>i.disabled=true);logRes(p.key,p.label,p.area,ok)}
+  else if(p.type==="cls")p.rows.forEach((r,ri)=>{const s=document.getElementById(id+"_"+ri),ok=s.value===r.a;s.classList.add(ok?"ok":"no");s.disabled=true;if(ok)auto+=p.each;if(!ok)document.getElementById(id+"_"+ri+"c").textContent="Richtig: "+p.opts.find(o=>o.k===r.a).l;logRes(r.key,r.t,p.area,ok)});
+  else{document.getElementById(id).disabled=true;const se=document.getElementById(id+"_se");se.hidden=false;se.innerHTML=`<b>Musterlösung</b>${p.model}<label>Deine Punkte (ehrlich bewerten): <select class="sel" id="${id}_pts"><option value="0">0</option>${Array.from({length:p.pts},(_,k)=>`<option value="${k+1}">${k+1}</option>`).join("")}</select> von ${p.pts}</label>`;document.getElementById(id+"_pts").addEventListener("change",exTotal)}});
+  if(t.sol)document.getElementById("exsol_"+ti).hidden=false});
+ exam.auto=auto;$("#exSubmit").disabled=true;$("#exCancel").textContent="Schließen";exTotal();$("#exResult").scrollIntoView({behavior:"smooth",block:"center"})}
+function exTotal(){let self=0;$$('select[id$="_pts"]',$("#exam")).forEach(s=>self+=+s.value);const pts=exam.auto+self,p=Math.round(pts*1000/exam.max)/10;
+ $("#exResult").innerHTML=`<div class="ex-result"><div><div class="eyebrow">Ergebnis</div><b class="n">${fmt(pts)} / ${exam.max} Punkte</b><div>${fmt(p,1)} % · Note ${note(p)}</div><small>davon ${fmt(exam.auto)} automatisch, ${fmt(self)} selbst bewertet</small></div><button class="btn" id="exAgain">Neue Übungsklausur</button></div>`;$("#exAgain").addEventListener("click",()=>startExam(makeExam()))}
+$("#exHinweis").textContent=KL.hinweis||"";
+if(KL.original){$("#exOrigTitel").textContent=KL.original.titel;$("#exOrigText").textContent=KL.original.text||"";$("#exOrig").addEventListener("click",()=>startExam(makeOriginal()))}else $("#exOrigBox").hidden=true;
+if((KL.bausteine||[]).length)$("#exNew").addEventListener("click",()=>startExam(makeExam()));else $("#exNew").disabled=true;
+if(KURS.anhangHtml)$("#kAnhang").innerHTML=KURS.anhangHtml;
+
+show((location.hash||"").slice(1)||store.get("view","start"));
+})();
+</script>
+
+</body></html>
