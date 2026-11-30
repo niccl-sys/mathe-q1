@@ -180,6 +180,8 @@ textarea.ta{font:400 .95rem var(--body);width:100%;padding:8px 10px;border:1px s
 </style>
 <style id="ipad">
 /* iPad-Optimierung (Touch): Tippflächen mind. 44 px, Eingaben 16 px (sonst zoomt Safari), keine Hover-Sprünge */
+/* Versteckte Bereiche wirklich ausblenden: section.view{display:grid} würde das hidden-Attribut sonst aushebeln (auf claude.ai übernimmt das die Artifact-Umgebung, als eigene Datei/Webseite nicht) */
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button,select,input,summary,label.mco,.flash{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button.btn,.choices button,nav.tabs button{min-height:44px}
